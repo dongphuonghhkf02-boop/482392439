@@ -61,7 +61,7 @@ const T = {
     tagline:
       "Five clear steps, one contract — from sourcing in Europe to handing you the keys at your door.",
     routeFrom: "Europe",
-    routeTo: "50+ Russian cities",
+    routeTo: "Russia & Belarus",
     routeLabel: "Route",
     routeSubtitle: "Direct delivery to your door",
     cityMarqueeLabel: "We deliver to",
@@ -80,6 +80,12 @@ const T = {
       "Ufa",
       "Kaliningrad",
       "Vladivostok",
+      "Minsk",
+      "Brest",
+      "Gomel",
+      "Grodno",
+      "Mogilev",
+      "Vitebsk",
     ],
     steps: [
       {
@@ -124,7 +130,7 @@ const T = {
     tagline:
       "Пять понятных шагов и один договор — от подбора в Европе до передачи ключей у вашей двери.",
     routeFrom: "Европа",
-    routeTo: "50+ городов России",
+    routeTo: "Россия и Беларусь",
     routeLabel: "Маршрут",
     routeSubtitle: "Прямая доставка к вашей двери",
     cityMarqueeLabel: "Доставляем в",
@@ -143,6 +149,12 @@ const T = {
       "Уфа",
       "Калининград",
       "Владивосток",
+      "Минск",
+      "Брест",
+      "Гомель",
+      "Гродно",
+      "Могилёв",
+      "Витебск",
     ],
     steps: [
       {

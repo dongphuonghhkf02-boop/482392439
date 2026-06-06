@@ -164,7 +164,7 @@ const FrameComponent24 = ({ className = "" }) => {
         metaBVal: "24 / 7",
         metaC: "РИСКИ",
         metaCVal: "0",
-        metaD: "ГОРОДОВ РФ",
+        metaD: "ГОРОДОВ РФ + РБ",
         metaDVal: "50+",
         steps: [
           {
@@ -203,7 +203,7 @@ const FrameComponent24 = ({ className = "" }) => {
         metaBVal: "24 / 7",
         metaC: "RISK",
         metaCVal: "0",
-        metaD: "RU CITIES",
+        metaD: "RU + BY CITIES",
         metaDVal: "50+",
         steps: [
           {

@@ -27,8 +27,8 @@ const ORIGINAL_HERO = {
   kpi2_ru: "/ Логистика MILD по ЕС",
   kpi3_en: "/ Transparent EUR pricing",
   kpi3_ru: "/ Прозрачные цены в евро",
-  kpi4_en: "/ Delivery to 50+ Russian cities",
-  kpi4_ru: "/ Доставка по 50+ городам России",
+  kpi4_en: "/ Delivery across Russia & Belarus",
+  kpi4_ru: "/ Доставка по России и Беларуси",
   image_url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=72",
 };
 
