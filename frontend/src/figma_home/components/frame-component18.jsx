@@ -27,6 +27,8 @@ const ORIGINAL_HERO = {
   kpi2_ru: "/ Логистика MILD по ЕС",
   kpi3_en: "/ Transparent EUR pricing",
   kpi3_ru: "/ Прозрачные цены в евро",
+  kpi4_en: "/ Delivery to 50+ Russian cities",
+  kpi4_ru: "/ Доставка по 50+ городам России",
   image_url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2400&q=72",
 };
 
@@ -234,6 +236,7 @@ const FrameComponent18 = ({ className = "" }) => {
   const k1 = pick("kpi1");
   const k2 = pick("kpi2");
   const k3 = pick("kpi3");
+  const k4 = pick("kpi4");
   const heroImage = resolveImageUrl(hero.image_url);
 
   useEffect(() => {
@@ -376,6 +379,13 @@ const FrameComponent18 = ({ className = "" }) => {
             <span className={styles.statItem} data-testid="home-hero-kpi-3">
               <span className={styles.statBullet} />
               <span className={styles.lineInner}>{renderKpiWithRolling(k3)}</span>
+            </span>
+            <span
+              className={`${styles.statItem} ${styles.statItemAccent || ""}`}
+              data-testid="home-hero-kpi-4"
+            >
+              <span className={styles.statBullet} />
+              <span className={styles.lineInner}>{renderKpiWithRolling(k4)}</span>
             </span>
           </div>
 

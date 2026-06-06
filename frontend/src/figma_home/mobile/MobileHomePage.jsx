@@ -4265,6 +4265,7 @@ function MobileWeHavePerfectService() {
         metaA: { val: '4', label: 'ШАГА' },
         metaB: { val: '24 / 7', label: 'ПОДДЕРЖКА' },
         metaC: { val: '0', label: 'РИСКИ' },
+        metaD: { val: '50+', label: 'ГОРОДОВ РФ' },
         steps: [
           {
             tag: '01 — Выбор',
@@ -4303,6 +4304,7 @@ function MobileWeHavePerfectService() {
         metaA: { val: '4', label: 'STEPS' },
         metaB: { val: '24 / 7', label: 'SUPPORT' },
         metaC: { val: '0', label: 'RISK' },
+        metaD: { val: '50+', label: 'RU CITIES' },
         steps: [
           {
             tag: '01 — Pick',
@@ -4484,7 +4486,7 @@ function MobileWeHavePerfectService() {
             marginBottom: 36,
           }}
         >
-          {[L.metaA, L.metaB, L.metaC].map((m, idx) => (
+          {[L.metaA, L.metaB, L.metaC, L.metaD].map((m, idx) => (
             <div
               key={idx}
               style={{

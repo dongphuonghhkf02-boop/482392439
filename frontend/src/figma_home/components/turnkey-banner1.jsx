@@ -61,8 +61,26 @@ const T = {
     tagline:
       "Five clear steps, one contract — from sourcing in Europe to handing you the keys at your door.",
     routeFrom: "Europe",
-    routeTo: "Belarus · Russia",
+    routeTo: "50+ Russian cities",
     routeLabel: "Route",
+    routeSubtitle: "Direct delivery to your door",
+    cityMarqueeLabel: "We deliver to",
+    cities: [
+      "Moscow",
+      "Saint Petersburg",
+      "Kazan",
+      "Yekaterinburg",
+      "Novosibirsk",
+      "Nizhny Novgorod",
+      "Krasnodar",
+      "Rostov-on-Don",
+      "Sochi",
+      "Voronezh",
+      "Samara",
+      "Ufa",
+      "Kaliningrad",
+      "Vladivostok",
+    ],
     steps: [
       {
         title: "Request & brief",
@@ -87,7 +105,7 @@ const T = {
       {
         title: "Delivery to your door",
         desc:
-          "Road transport across Europe, customs cleared end-to-end, with delivery to your address in Belarus or Russia.",
+          "Road transport across Europe, full customs clearance and door-to-door delivery to any major city in Russia or Belarus.",
       },
     ],
     ctaTitle: "Ready to start?",
@@ -106,8 +124,26 @@ const T = {
     tagline:
       "Пять понятных шагов и один договор — от подбора в Европе до передачи ключей у вашей двери.",
     routeFrom: "Европа",
-    routeTo: "Беларусь · Россия",
+    routeTo: "50+ городов России",
     routeLabel: "Маршрут",
+    routeSubtitle: "Прямая доставка к вашей двери",
+    cityMarqueeLabel: "Доставляем в",
+    cities: [
+      "Москва",
+      "Санкт-Петербург",
+      "Казань",
+      "Екатеринбург",
+      "Новосибирск",
+      "Нижний Новгород",
+      "Краснодар",
+      "Ростов-на-Дону",
+      "Сочи",
+      "Воронеж",
+      "Самара",
+      "Уфа",
+      "Калининград",
+      "Владивосток",
+    ],
     steps: [
       {
         title: "Заявка и бриф",
@@ -132,7 +168,7 @@ const T = {
       {
         title: "Доставка до двери",
         desc:
-          "Автовоз по Европе, полное таможенное оформление и доставка по адресу в Беларуси или России.",
+          "Автовоз по Европе, полное таможенное оформление и доставка прямо к двери в любом крупном городе России или Беларуси.",
       },
     ],
     ctaTitle: "Готовы начать?",
@@ -244,6 +280,61 @@ const TurnkeyBanner1 = ({ className = "" }) => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ── CITY MARQUEE ───────────────────────────────────────────
+            Light, single-line strip listing the major Russian cities we
+            ship to. Sits between the header row and the 5-step timeline
+            so the "delivery coverage" UVP is felt without adding a new
+            full-blown section. */}
+        <div
+          data-testid="turnkey-city-marquee"
+          className="relative -mt-4 mb-14 lg:mb-16 overflow-hidden rounded-md border border-[var(--accent-brand)]/15 bg-[var(--bg-elevated)]"
+          aria-label={t.cityMarqueeLabel}
+        >
+          <div className="flex items-center gap-4 py-3 px-4 lg:px-6">
+            <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] font-semibold text-[var(--accent-brand)] whitespace-nowrap flex-shrink-0">
+              <span className="inline-flex w-1.5 h-1.5 rounded-full bg-[var(--accent-brand)]" />
+              {t.cityMarqueeLabel}
+            </div>
+            {/* Edge fades */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-[160px] w-12 bg-gradient-to-r from-[var(--bg-elevated)] to-transparent z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[var(--bg-elevated)] to-transparent z-10"
+            />
+            <div className="relative flex-1 overflow-hidden">
+              <div className="turnkey-city-marquee-track flex gap-2.5 whitespace-nowrap will-change-transform">
+                {/* Repeat the city list twice so the loop reads as a
+                    continuous strip with no visible seam. */}
+                {[...t.cities, ...t.cities].map((city, idx) => (
+                  <span
+                    key={`${city}-${idx}`}
+                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--accent-brand)]/85 px-3 py-1.5 rounded-full border border-[var(--accent-brand)]/15 bg-[var(--bg-base)]"
+                  >
+                    <span className="inline-flex w-1 h-1 rounded-full bg-[var(--accent-brand)]/60" />
+                    {city}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          {/* Inline keyframes scoped to this component instance only. */}
+          <style>{`
+            .turnkey-city-marquee-track {
+              animation: turnkeyCityMarquee 38s linear infinite;
+            }
+            @keyframes turnkeyCityMarquee {
+              0%   { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .turnkey-city-marquee-track { animation: none; }
+            }
+          `}</style>
         </div>
 
         {/* ── TIMELINE ───────────────────────────────────────────── */}

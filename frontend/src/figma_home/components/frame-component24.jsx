@@ -164,6 +164,8 @@ const FrameComponent24 = ({ className = "" }) => {
         metaBVal: "24 / 7",
         metaC: "РИСКИ",
         metaCVal: "0",
+        metaD: "ГОРОДОВ РФ",
+        metaDVal: "50+",
         steps: [
           {
             tag: "01 — Выбор",
@@ -201,6 +203,8 @@ const FrameComponent24 = ({ className = "" }) => {
         metaBVal: "24 / 7",
         metaC: "RISK",
         metaCVal: "0",
+        metaD: "RU CITIES",
+        metaDVal: "50+",
         steps: [
           {
             tag: "01 — Pick",
@@ -276,6 +280,11 @@ const FrameComponent24 = ({ className = "" }) => {
                 <div className={styles.metaItem}>
                   <span className={styles.metaVal}>{T.metaCVal}</span>
                   <span className={styles.metaLabel}>{T.metaC}</span>
+                </div>
+                <div className={styles.metaDivider} aria-hidden="true" />
+                <div className={styles.metaItem} data-testid="perfect-service-meta-cities">
+                  <span className={styles.metaVal}>{T.metaDVal}</span>
+                  <span className={styles.metaLabel}>{T.metaD}</span>
                 </div>
               </div>
             </div>
