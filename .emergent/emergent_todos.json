@@ -1,0 +1,30 @@
+[
+  {
+    "content": "Backup existing /app/.env files and supervisor config",
+    "status": "completed"
+  },
+  {
+    "content": "Sync repo contents to /app/",
+    "status": "completed"
+  },
+  {
+    "content": "Restore .env files with correct values",
+    "status": "completed"
+  },
+  {
+    "content": "Install backend Python dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Install/verify frontend yarn dependencies",
+    "status": "completed"
+  },
+  {
+    "content": "Restart services & verify backend is running",
+    "status": "completed"
+  },
+  {
+    "content": "Verify frontend loads via preview URL",
+    "status": "completed"
+  }
+]
