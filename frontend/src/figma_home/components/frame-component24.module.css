@@ -1,16 +1,18 @@
 /* ============================================================================
- * FrameComponent24 — "Идеальный сервис" v2 (Editorial Dark Process).
+ * FrameComponent24 — "Идеальный сервис" v3 (Editorial Dark / Compact Row)
  *
- * Design intent:
- *   • Visually DIFFERENT from the cream/beige rest of the site — premium
- *     dark navy atmosphere with diagonal amber beam + subtle grain.
- *   • Editorial split layout: sticky title block on the left, staggered
- *     process cards on the right.
- *   • All within brand palette (#162E51 navy, #FEAE00 amber, white).
+ *  Layout:
+ *    [Eyebrow row + 01—04 range]
+ *    [BIG TITLE  ····················  Intro + Metrics]
+ *    [Card 01] [Card 02] [Card 03] [Card 04]   ← horizontal row
  *
- * Animation: relies on the global `.reveal.reveal--slide-left` pipeline
- * that is gated by the section's `is-visible` class (added by the
- * component once it enters the viewport).
+ *  Entry animation ("displacement"):
+ *    Each card animates `max-width` from 0 → 100% inside a flex row
+ *    (flex: 1 1 0). As each card grows, sibling cards redistribute width
+ *    and visually "shift" to make room — the result is exactly the
+ *    "появлялись и друг друга смещая" effect the product owner asked for.
+ *    Opacity/translateY trail the width animation by ~200 ms so the
+ *    content fades in only once the card has reserved its slot.
  * ========================================================================== */
 
 .wrap {
@@ -24,11 +26,11 @@
   font-family: var(--font-mazzard, "Mazzard", "Mazzard H", system-ui, sans-serif);
   overflow: hidden;
   isolation: isolate;
-  padding: 120px clamp(40px, 6vw, 96px) 140px;
+  padding: 84px clamp(28px, 5vw, 80px) 96px;
   box-sizing: border-box;
 }
 
-/* ── Atmosphere layer ───────────────────────────────────────────── */
+/* ── Atmosphere ─────────────────────────────────────────────────── */
 .atmosphere {
   position: absolute;
   inset: 0;
@@ -52,7 +54,7 @@
   );
   transform: rotate(8deg);
   filter: blur(2px);
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
 .grain {
@@ -62,7 +64,7 @@
     radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 3px 3px;
   mix-blend-mode: overlay;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 .gridLines {
@@ -72,33 +74,37 @@
     linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%);
-  opacity: 0.6;
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
+  opacity: 0.55;
 }
 
-/* ── Inner grid ─────────────────────────────────────────────────── */
+/* ── Inner ──────────────────────────────────────────────────────── */
 .inner {
   position: relative;
   z-index: 1;
-  max-width: 1440px;
+  max-width: 1480px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(40px, 6vw, 110px);
-  align-items: start;
-}
-
-/* ── LEFT column: editorial title ───────────────────────────────── */
-.left {
-  position: sticky;
-  top: 100px;
   display: flex;
   flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 14px;
   font-size: 12px;
@@ -106,36 +112,46 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: #FEAE00;
-  margin-bottom: 28px;
 }
 
 .eyebrowDash {
   width: 36px;
   height: 2px;
   background: #FEAE00;
-  display: inline-block;
 }
 
 .eyebrowRange {
-  margin-left: auto;
   font-variant-numeric: tabular-nums;
   color: rgba(255, 255, 255, 0.55);
   letter-spacing: 0.22em;
   font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.headerMain {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, 4vw, 60px);
 }
 
 .title {
-  margin: 0 0 28px;
+  margin: 0;
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(40px, 5vw, 72px);
+  font-size: clamp(38px, 4.4vw, 64px);
   line-height: 0.95;
   letter-spacing: -0.015em;
   color: #FFFFFF;
 }
 
 .titleLine {
-  display: block;
+  display: inline;
+}
+
+.titleLine + .titleLine {
+  margin-left: 0.35em;
 }
 
 .titleAmber {
@@ -144,40 +160,45 @@
 
 .titleSmall {
   display: block;
-  margin-top: 18px;
-  font-size: clamp(14px, 1.1vw, 18px);
+  margin-top: 12px;
+  font-size: clamp(13px, 1vw, 16px);
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.55);
 }
 
+.headerSide {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 6px;
+}
+
 .intro {
-  margin: 0 0 36px;
-  font-size: 16px;
-  line-height: 1.65;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
   color: rgba(232, 221, 200, 0.78);
-  max-width: 460px;
-  font-weight: 400;
+  max-width: 520px;
 }
 
 .metaRow {
   display: flex;
   align-items: stretch;
-  gap: 22px;
-  padding-top: 28px;
+  gap: 20px;
+  padding-top: 18px;
   border-top: 1px solid rgba(255, 255, 255, 0.10);
-  max-width: 460px;
 }
 
 .metaItem {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .metaVal {
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 700;
   line-height: 1;
   color: #FEAE00;
@@ -198,108 +219,144 @@
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* ── RIGHT column: staggered process cards ──────────────────────── */
+/* ── Cards row with "displacement" entry animation ──────────────── */
 .steps {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
-  flex-direction: column;
-  gap: 22px;
-  position: relative;
+  align-items: stretch;
+  gap: 18px;
+  width: 100%;
 }
 
 .step {
   position: relative;
-  padding: 30px 34px 34px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 22px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform .45s cubic-bezier(.2,.7,.2,1),
-              background-color .35s ease,
-              border-color .35s ease,
-              box-shadow .45s ease;
+  flex: 1 1 0;
+  /* Initial collapsed state — width 0 keeps siblings squeezing in. */
+  max-width: 0;
+  min-width: 0;
   overflow: hidden;
-  isolation: isolate;
+  transition:
+    max-width 0.85s cubic-bezier(0.22, 0.85, 0.18, 1);
 }
 
-/* Diagonal staircase: each card nudged horizontally to break the grid. */
-.offset1 { margin-left: 0; }
-.offset2 { margin-left: 6%; }
-.offset3 { margin-left: 3%; }
-.offset4 { margin-left: 9%; }
+/* Final state once the section enters the viewport. */
+.isVisible .step {
+  max-width: 100%;
+}
 
-/* Faint amber gradient + corner hairline on hover. */
-.step::before {
+/* Staggered cascade: each card starts its width expansion ~180 ms
+   after the previous one, producing the "displacement" feel. */
+.isVisible .stepIdx1 { transition-delay: 0.05s; }
+.isVisible .stepIdx2 { transition-delay: 0.23s; }
+.isVisible .stepIdx3 { transition-delay: 0.41s; }
+.isVisible .stepIdx4 { transition-delay: 0.59s; }
+
+/* The inner panel is what's actually visible. It also fades in. */
+.stepInner {
+  position: relative;
+  height: 100%;
+  padding: 26px 24px 28px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.65s cubic-bezier(0.22, 0.85, 0.18, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.isVisible .step .stepInner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Content fade trails the width animation by ~250 ms so it appears
+   only once the slot is reserved — keeps the cascade clean. */
+.isVisible .stepIdx1 .stepInner { transition-delay: 0.30s, 0.30s, 0s, 0s, 0s; }
+.isVisible .stepIdx2 .stepInner { transition-delay: 0.48s, 0.48s, 0s, 0s, 0s; }
+.isVisible .stepIdx3 .stepInner { transition-delay: 0.66s, 0.66s, 0s, 0s, 0s; }
+.isVisible .stepIdx4 .stepInner { transition-delay: 0.84s, 0.84s, 0s, 0s, 0s; }
+
+/* Hover effects (no delay) — keep them snappy. */
+.step .stepInner:hover {
+  background: rgba(254, 174, 0, 0.045);
+  border-color: rgba(254, 174, 0, 0.45);
+  box-shadow:
+    0 18px 60px -28px rgba(254, 174, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  transition-delay: 0s, 0s, 0s, 0s, 0s;
+}
+
+.step .stepInner::before {
   content: '';
   position: absolute;
   inset: 0;
   background:
     radial-gradient(120% 120% at 100% 0%, rgba(254, 174, 0, 0.10) 0%, transparent 50%);
   opacity: 0;
-  transition: opacity .35s ease;
+  transition: opacity 0.35s ease;
   z-index: 0;
   pointer-events: none;
 }
 
-.step:hover {
-  transform: translateY(-3px);
-  background: rgba(254, 174, 0, 0.045);
-  border-color: rgba(254, 174, 0, 0.45);
-  box-shadow: 0 18px 60px -28px rgba(254, 174, 0, 0.45),
-              0 1px 0 rgba(255, 255, 255, 0.08) inset;
-}
-
-.step:hover::before {
-  opacity: 1;
-}
+.step .stepInner:hover::before { opacity: 1; }
 
 .stepNumeral {
   position: absolute;
-  top: 22px;
-  right: 28px;
-  font-size: clamp(72px, 7vw, 108px);
+  top: 16px;
+  right: 18px;
+  font-size: clamp(56px, 5vw, 78px);
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(254, 174, 0, 0.55);
-  text-stroke: 1.5px rgba(254, 174, 0, 0.55);
+  -webkit-text-stroke: 1.4px rgba(254, 174, 0, 0.55);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
   user-select: none;
   z-index: 0;
   font-family: var(--font-mazzard, inherit);
-  transition: -webkit-text-stroke-color .35s ease, color .35s ease, transform .45s ease;
+  transition: -webkit-text-stroke-color 0.35s ease, transform 0.45s ease;
 }
 
-.step:hover .stepNumeral {
-  -webkit-text-stroke-color: rgba(254, 174, 0, 0.85);
+.step .stepInner:hover .stepNumeral {
+  -webkit-text-stroke-color: rgba(254, 174, 0, 0.9);
   transform: translateY(-2px);
 }
 
-.stepHead {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+.stepTop {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 18px;
 }
 
 .stepTag {
   display: inline-flex;
   align-items: center;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #FEAE00;
   background: rgba(254, 174, 0, 0.10);
   border: 1px solid rgba(254, 174, 0, 0.30);
-  padding: 6px 12px;
+  padding: 5px 10px;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -308,146 +365,148 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.10);
   color: #FEAE00;
   margin-left: auto;
-  margin-right: 28%;
   flex-shrink: 0;
 }
 
 .stepIcon {
-  width: 24px;
-  height: 24px;
-  color: inherit;
+  width: 22px;
+  height: 22px;
 }
 
 .stepTitle {
   position: relative;
   z-index: 1;
-  margin: 0 32% 14px 0;
-  font-size: clamp(22px, 2vw, 28px);
+  margin: 6px 0 10px;
+  font-size: clamp(18px, 1.4vw, 22px);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.005em;
   text-transform: uppercase;
   color: #FFFFFF;
+  /* Reserve 2 lines so titles align visually across cards. */
+  min-height: 2.3em;
 }
 
 .stepDesc {
   position: relative;
   z-index: 1;
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: rgba(232, 221, 200, 0.72);
-  max-width: 92%;
+  flex: 1;
 }
 
-/* Decorative L-bracket in the bottom-left corner of each card. */
 .stepCorner {
   position: absolute;
-  left: 22px;
-  bottom: 20px;
-  width: 28px;
-  height: 28px;
+  left: 18px;
+  bottom: 16px;
+  width: 22px;
+  height: 22px;
   border-left: 2px solid rgba(254, 174, 0, 0.5);
   border-bottom: 2px solid rgba(254, 174, 0, 0.5);
-  border-bottom-left-radius: 8px;
+  border-bottom-left-radius: 6px;
   pointer-events: none;
   opacity: 0.7;
-  transition: opacity .35s ease, transform .45s ease;
+  transition: opacity 0.35s ease, transform 0.45s ease;
 }
 
-.step:hover .stepCorner {
+.step .stepInner:hover .stepCorner {
   opacity: 1;
   transform: translate(-2px, 2px);
 }
 
 /* ── Responsive ─────────────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .inner {
+  .headerMain {
     grid-template-columns: 1fr;
-    gap: 60px;
+    gap: 24px;
   }
-  .left {
-    position: relative;
-    top: auto;
-  }
-  .offset1, .offset2, .offset3, .offset4 {
-    margin-left: 0;
+  .steps {
+    flex-wrap: wrap;
+    gap: 16px;
   }
   .step {
-    padding: 28px 26px 30px;
+    flex: 1 1 calc(50% - 8px);
+    min-width: calc(50% - 8px);
+    /* Keep the 0 → 100% animation but cards arrange in 2x2 grid. */
   }
-  .stepNumeral {
-    font-size: 80px;
-    top: 16px;
-    right: 22px;
-  }
-  .stepIconBox {
-    margin-right: 22%;
-  }
-  .stepTitle {
-    margin-right: 26%;
+  .isVisible .step {
+    max-width: 100%;
   }
 }
 
 @media (max-width: 720px) {
   .wrap {
-    padding: 80px 22px 90px;
+    padding: 64px 22px 76px;
+  }
+  .inner {
+    gap: 36px;
   }
   .title {
-    font-size: 40px;
+    font-size: 36px;
+  }
+  .titleSmall {
+    margin-top: 10px;
+    font-size: 12px;
   }
   .intro {
-    font-size: 15px;
+    font-size: 14px;
   }
   .metaRow {
     gap: 14px;
   }
   .metaVal {
-    font-size: 24px;
+    font-size: 20px;
+  }
+  .steps {
+    flex-direction: column;
+    gap: 14px;
   }
   .step {
-    padding: 26px 22px 28px;
-    border-radius: 18px;
+    flex: 1 1 auto;
+    min-width: 100%;
+  }
+  .stepInner {
+    padding: 22px 20px 24px;
+    border-radius: 16px;
   }
   .stepNumeral {
-    font-size: 64px;
+    font-size: 56px;
     top: 12px;
-    right: 18px;
+    right: 16px;
     -webkit-text-stroke-width: 1.2px;
   }
-  .stepHead {
+  .stepTop {
     margin-bottom: 14px;
   }
   .stepIconBox {
-    width: 38px;
-    height: 38px;
-    margin-right: 20%;
+    width: 36px;
+    height: 36px;
   }
   .stepTitle {
-    font-size: 20px;
-    margin-right: 18%;
+    font-size: 17px;
+    min-height: 0;
   }
   .stepDesc {
-    font-size: 14px;
-    max-width: 100%;
+    font-size: 13px;
   }
   .stepCorner {
-    width: 22px;
-    height: 22px;
-    left: 18px;
-    bottom: 14px;
+    width: 18px;
+    height: 18px;
+    left: 14px;
+    bottom: 12px;
   }
 }
 
-/* ── RU-specific: tighten letter-spacing because Cyrillic glyphs are
-   slightly wider than Latin ones in Mazzard. ─────────────────────── */
+/* ── RU letter-spacing nudge ────────────────────────────────────── */
 :global(html[lang="ru"]) .title {
   letter-spacing: -0.02em;
 }
@@ -458,14 +517,22 @@
   letter-spacing: -0.005em;
 }
 
-/* ── Reduced motion: keep transitions short and skip any beam motion ─ */
+/* ── Reduced motion: cut all entry animations to no-op ──────────── */
 @media (prefers-reduced-motion: reduce) {
   .step,
+  .stepInner,
   .stepNumeral,
   .stepCorner {
     transition: none;
   }
-  .step:hover {
+  .step {
+    max-width: 100%;
+  }
+  .stepInner {
+    opacity: 1;
+    transform: none;
+  }
+  .step .stepInner:hover {
     transform: none;
   }
 }

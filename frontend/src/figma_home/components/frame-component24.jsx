@@ -3,21 +3,22 @@ import styles from "./frame-component24.module.css";
 import { useLang } from "../../i18n";
 
 /**
- * FrameComponent24 — "OUR PROCESS / Идеальный сервис" section (v2 redesign).
+ * FrameComponent24 — "Perfect Service / Идеальный сервис" v3 (compact row).
  *
- * Visual brief (per product owner):
- *   • Section MUST visually break away from the rest of the (cream/beige) site
- *     while staying within the brand palette (navy + amber).
- *   • Premium / editorial dark mood. Diagonal staircase composition.
- *   • 4 steps with big amber outline numerals, custom SVG icons and
- *     glass-morphic dark navy cards.
- *   • Copy was updated per the new product narrative:
- *       2) Аванс при прибытии на таможню (а не "плати быстро")
- *       3) Поддержка 24/7 (а не "tracking in real time" — этой фичи нет)
- *   • Animation reuses the existing global `.reveal.reveal--slide-left`
- *     pipeline gated by a single IntersectionObserver on the section root
- *     (same DX contract as v1) so the cascade is honoured without a
- *     custom-rolled timeline.
+ * v3 changes (per product owner):
+ *   • Cards aligned in a single HORIZONTAL ROW (no more staircase).
+ *   • Cards enter with a "displacement" animation: each card animates
+ *     its `max-width` from 0 → 100% inside a flex row, which forces
+ *     siblings to redistribute width as each card arrives. The cascade
+ *     reads as "each card pushes the others into place" — exactly what
+ *     the user asked for.
+ *   • Section is materially shorter (header is horizontal instead of
+ *     a sticky left column; cards row replaces 4 stacked rows).
+ *   • Copy for steps 2 & 4 fixed:
+ *       - Step 2  = "Place a small deposit" (advance is a SMALL deposit
+ *         to lock the order, NOT the bulk payment at customs).
+ *       - Step 4  = "Settle the balance & take the keys" (the full
+ *         amount is paid only when the car physically arrives).
  */
 
 /* ── inline SVG icons — custom set, intentionally NOT pins or maps ── */
@@ -40,7 +41,7 @@ const IconChoose = ({ className }) => (
   </svg>
 );
 
-const IconCustoms = ({ className }) => (
+const IconDeposit = ({ className }) => (
   <svg
     className={className}
     viewBox="0 0 32 32"
@@ -51,12 +52,12 @@ const IconCustoms = ({ className }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
   >
-    <path d="M6 27V12l10-6 10 6v15" />
-    <path d="M3 27h26" />
-    <path d="M11 27V17h10v10" />
-    <path d="M16 6v6" />
-    <path d="M14 9h4" />
-    <circle cx="16" cy="21" r="1.2" />
+    {/* small coin slot / piggy-style deposit icon */}
+    <rect x="5" y="11" width="22" height="14" rx="3" />
+    <path d="M5 15h22" />
+    <circle cx="22" cy="20" r="1.6" />
+    <path d="M11 7l4-2 4 2" />
+    <path d="M15 7v4" />
   </svg>
 );
 
@@ -98,13 +99,12 @@ const IconKeys = ({ className }) => (
   </svg>
 );
 
-const ICONS = [IconChoose, IconCustoms, IconSupport, IconKeys];
+const ICONS = [IconChoose, IconDeposit, IconSupport, IconKeys];
 
 const FrameComponent24 = ({ className = "" }) => {
   const { lang } = useLang();
   const isRu = lang === "ru";
 
-  /* One observer for the whole section (kept from v1 contract). */
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -123,10 +123,10 @@ const FrameComponent24 = ({ className = "" }) => {
     const rect = el.getBoundingClientRect();
     const vh = window.innerHeight || 0;
     if (rect.top < vh && rect.bottom > 0) {
-      const id1 = requestAnimationFrame(() =>
+      const id = requestAnimationFrame(() =>
         requestAnimationFrame(() => setInView(true))
       );
-      return () => cancelAnimationFrame(id1);
+      return () => cancelAnimationFrame(id);
     }
 
     if (typeof IntersectionObserver === "undefined") {
@@ -143,7 +143,7 @@ const FrameComponent24 = ({ className = "" }) => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
+      { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -157,8 +157,8 @@ const FrameComponent24 = ({ className = "" }) => {
         title2: "сервис",
         title3: "от выбора до ключей",
         intro:
-          "Прозрачный маршрут к вашему автомобилю — без авансов вслепую и без догадок. Каждый шаг вы видите изнутри, а команда сопровождает вас в реальном времени.",
-        metaA: "ШАГОВ",
+          "Прозрачный маршрут к вашему автомобилю — без авансов вслепую и без догадок.",
+        metaA: "ШАГА",
         metaAVal: "4",
         metaB: "ПОДДЕРЖКА",
         metaBVal: "24 / 7",
@@ -168,22 +168,22 @@ const FrameComponent24 = ({ className = "" }) => {
           {
             tag: "01 — Выбор",
             title: "Выберите автомобиль",
-            desc: "Подбираем варианты под ваш стиль, бюджет и задачи. Никакого давления — только машина, которая подходит именно вам.",
+            desc: "Подбираем варианты под ваш стиль, бюджет и задачи. Никакого давления — только машина, которая подходит вам.",
           },
           {
-            tag: "02 — Оплата",
-            title: "Аванс при прибытии на таможню",
-            desc: "Крупный платёж вносите только когда автомобиль уже на таможне. Деньги идут в дело, а не «в воздух» — это исключает риск с вашей стороны.",
+            tag: "02 — Аванс",
+            title: "Внесите небольшой аванс",
+            desc: "Чтобы зафиксировать сделку, вы платите только аванс — а не полную сумму. Никаких рисков на старте.",
           },
           {
             tag: "03 — Связь",
             title: "Поддержка 24 / 7",
-            desc: "Личный менеджер на связи в любое время. Любой вопрос — про сроки, документы, состояние авто — закрываем в считанные минуты.",
+            desc: "Личный менеджер на связи в любое время. Сроки, документы, состояние авто — ответ за минуты.",
           },
           {
             tag: "04 — Финал",
-            title: "Получите ключи",
-            desc: "Передаём автомобиль в руки и закрываем все детали — от документов до первой заправки. Остаётся только сесть за руль.",
+            title: "Оплата и ключи",
+            desc: "Остаток вносите только когда автомобиль уже у вас. Передаём машину в руки и закрываем все документы.",
           },
         ],
       }
@@ -194,7 +194,7 @@ const FrameComponent24 = ({ className = "" }) => {
         title2: "service",
         title3: "from pick to keys",
         intro:
-          "A transparent route to your car — no blind deposits, no guessing. You see every step from the inside while our team stays with you in real time.",
+          "A transparent route to your car — no blind deposits, no guessing.",
         metaA: "STEPS",
         metaAVal: "4",
         metaB: "SUPPORT",
@@ -208,29 +208,24 @@ const FrameComponent24 = ({ className = "" }) => {
             desc: "We curate options that match your style, budget and goals. No pressure — only the car that genuinely fits you.",
           },
           {
-            tag: "02 — Payment",
-            title: "Advance on customs arrival",
-            desc: "You only place the large payment once the car physically reaches customs. No upfront blind deposits — zero risk on your side.",
+            tag: "02 — Deposit",
+            title: "Place a small deposit",
+            desc: "We secure your order with just a small advance — not the full price. Zero risk at the start.",
           },
           {
             tag: "03 — Contact",
             title: "24 / 7 support",
-            desc: "Your personal manager is always one tap away. Any question — timing, docs, condition — answered within minutes, day or night.",
+            desc: "Your personal manager is always one tap away. Timing, docs, condition — answered within minutes.",
           },
           {
             tag: "04 — Final",
-            title: "Get the keys",
-            desc: "We hand the car over and close every detail — paperwork to first refuel. All you have to do is enjoy the drive.",
+            title: "Settle & take the keys",
+            desc: "You only pay the balance once the car is physically with you. We hand over the keys and close every detail.",
           },
         ],
       };
 
-  const COL_BASE = 220;
-  const COL_STEP = 180;
-  const INTRA = 60;
-  const delay = (i, sub = 0) => COL_BASE + i * COL_STEP + sub * INTRA;
-
-  const isVisibleClass = inView ? "is-visible" : "";
+  const isVisibleClass = inView ? styles.isVisible : "";
 
   return (
     <section
@@ -246,93 +241,74 @@ const FrameComponent24 = ({ className = "" }) => {
       </div>
 
       <div className={styles.inner}>
-        {/* ── LEFT: editorial title block ── */}
-        <header className={styles.left}>
-          <div
-            className={`${styles.eyebrow} reveal reveal--slide-left`}
-            style={{ animationDelay: "60ms" }}
-          >
-            <span className={styles.eyebrowDash} />
-            <span className={styles.eyebrowText}>{T.eyebrow}</span>
+        {/* ── Editorial header (horizontal, compact) ── */}
+        <header className={styles.header}>
+          <div className={styles.headerTop}>
+            <div className={styles.eyebrow}>
+              <span className={styles.eyebrowDash} />
+              <span className={styles.eyebrowText}>{T.eyebrow}</span>
+            </div>
             <span className={styles.eyebrowRange}>{T.rangeLabel}</span>
           </div>
 
-          <h2
-            className={`${styles.title} reveal reveal--slide-left`}
-            style={{ animationDelay: "120ms" }}
-          >
-            <span className={styles.titleLine}>{T.title1}</span>
-            <span className={`${styles.titleLine} ${styles.titleAmber}`}>
-              {T.title2}
-            </span>
-            <span className={styles.titleSmall}>{T.title3}</span>
-          </h2>
+          <div className={styles.headerMain}>
+            <h2 className={styles.title}>
+              <span className={styles.titleLine}>{T.title1}</span>
+              <span className={`${styles.titleLine} ${styles.titleAmber}`}>
+                {T.title2}
+              </span>
+              <span className={styles.titleSmall}>{T.title3}</span>
+            </h2>
 
-          <p
-            className={`${styles.intro} reveal reveal--slide-left`}
-            style={{ animationDelay: "200ms" }}
-          >
-            {T.intro}
-          </p>
-
-          <div
-            className={`${styles.metaRow} reveal reveal--slide-left`}
-            style={{ animationDelay: "280ms" }}
-          >
-            <div className={styles.metaItem}>
-              <span className={styles.metaVal}>{T.metaAVal}</span>
-              <span className={styles.metaLabel}>{T.metaA}</span>
-            </div>
-            <div className={styles.metaDivider} aria-hidden="true" />
-            <div className={styles.metaItem}>
-              <span className={styles.metaVal}>{T.metaBVal}</span>
-              <span className={styles.metaLabel}>{T.metaB}</span>
-            </div>
-            <div className={styles.metaDivider} aria-hidden="true" />
-            <div className={styles.metaItem}>
-              <span className={styles.metaVal}>{T.metaCVal}</span>
-              <span className={styles.metaLabel}>{T.metaC}</span>
+            <div className={styles.headerSide}>
+              <p className={styles.intro}>{T.intro}</p>
+              <div className={styles.metaRow}>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaVal}>{T.metaAVal}</span>
+                  <span className={styles.metaLabel}>{T.metaA}</span>
+                </div>
+                <div className={styles.metaDivider} aria-hidden="true" />
+                <div className={styles.metaItem}>
+                  <span className={styles.metaVal}>{T.metaBVal}</span>
+                  <span className={styles.metaLabel}>{T.metaB}</span>
+                </div>
+                <div className={styles.metaDivider} aria-hidden="true" />
+                <div className={styles.metaItem}>
+                  <span className={styles.metaVal}>{T.metaCVal}</span>
+                  <span className={styles.metaLabel}>{T.metaC}</span>
+                </div>
+              </div>
             </div>
           </div>
         </header>
 
-        {/* ── RIGHT: staggered process cards ── */}
+        {/* ── Process cards: HORIZONTAL ROW with displacement entry ── */}
         <ol className={styles.steps}>
           {T.steps.map((step, i) => {
             const Icon = ICONS[i] || IconChoose;
             return (
               <li
                 key={i}
-                className={`${styles.step} ${styles[`offset${i + 1}`]} reveal reveal--slide-left`}
-                style={{ animationDelay: `${delay(i)}ms` }}
+                className={`${styles.step} ${styles[`stepIdx${i + 1}`]}`}
                 data-testid={`perfect-service-step-${i + 1}`}
               >
-                <span className={styles.stepNumeral} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <div className={styles.stepHead}>
-                  <span className={styles.stepTag}>{step.tag}</span>
-                  <span className={styles.stepIconBox}>
-                    <Icon className={styles.stepIcon} />
+                <div className={styles.stepInner}>
+                  <span className={styles.stepNumeral} aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
+
+                  <div className={styles.stepTop}>
+                    <span className={styles.stepTag}>{step.tag}</span>
+                    <span className={styles.stepIconBox}>
+                      <Icon className={styles.stepIcon} />
+                    </span>
+                  </div>
+
+                  <h3 className={styles.stepTitle}>{step.title}</h3>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+
+                  <span className={styles.stepCorner} aria-hidden="true" />
                 </div>
-
-                <h3
-                  className={`${styles.stepTitle} reveal reveal--slide-left`}
-                  style={{ animationDelay: `${delay(i, 1)}ms` }}
-                >
-                  {step.title}
-                </h3>
-
-                <p
-                  className={`${styles.stepDesc} reveal reveal--slide-left`}
-                  style={{ animationDelay: `${delay(i, 2)}ms` }}
-                >
-                  {step.desc}
-                </p>
-
-                <span className={styles.stepCorner} aria-hidden="true" />
               </li>
             );
           })}

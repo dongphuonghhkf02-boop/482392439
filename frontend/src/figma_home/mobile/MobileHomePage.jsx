@@ -4273,10 +4273,10 @@ function MobileWeHavePerfectService() {
               'Подбираем варианты под ваш стиль, бюджет и задачи. Машина, которая подходит именно вам.',
           },
           {
-            tag: '02 — Оплата',
-            title: 'Аванс при прибытии на таможню',
+            tag: '02 — Аванс',
+            title: 'Внесите небольшой аванс',
             subtitle:
-              'Крупный платёж — только когда автомобиль уже на таможне. Деньги идут в дело, а не «в воздух».',
+              'Чтобы зафиксировать сделку, вы платите только аванс — а не полную сумму. Никаких рисков на старте.',
           },
           {
             tag: '03 — Связь',
@@ -4286,9 +4286,9 @@ function MobileWeHavePerfectService() {
           },
           {
             tag: '04 — Финал',
-            title: 'Получите ключи',
+            title: 'Оплата и ключи',
             subtitle:
-              'Передаём автомобиль в руки и закрываем все детали. Остаётся только сесть за руль.',
+              'Остаток вносите только когда автомобиль уже у вас. Передаём машину в руки и закрываем все документы.',
           },
         ],
       }
@@ -4311,10 +4311,10 @@ function MobileWeHavePerfectService() {
               'We curate options that match your style, budget and goals. The car that genuinely fits you.',
           },
           {
-            tag: '02 — Payment',
-            title: 'Advance on customs arrival',
+            tag: '02 — Deposit',
+            title: 'Place a small deposit',
             subtitle:
-              'You only place the large payment once the car physically reaches customs. Zero risk on your side.',
+              'We secure your order with just a small advance — not the full price. Zero risk at the start.',
           },
           {
             tag: '03 — Contact',
@@ -4324,9 +4324,9 @@ function MobileWeHavePerfectService() {
           },
           {
             tag: '04 — Final',
-            title: 'Get the keys',
+            title: 'Settle & take the keys',
             subtitle:
-              'We hand the car over and close every detail. All you have to do is enjoy the drive.',
+              'You only pay the balance once the car is physically with you. We hand the keys over and close every detail.',
           },
         ],
       };
