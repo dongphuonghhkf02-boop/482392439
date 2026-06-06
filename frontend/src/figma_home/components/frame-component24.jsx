@@ -298,16 +298,16 @@ const FrameComponent24 = ({ className = "" }) => {
                   </span>
 
                   <div className={styles.stepTop}>
-                    <span className={styles.stepTag}>{step.tag}</span>
-                    <span className={styles.stepIconBox}>
+                    <span className={styles.stepTag}>
                       <Icon className={styles.stepIcon} />
+                      <span className={styles.stepTagText}>{step.tag}</span>
                     </span>
                   </div>
 
                   <h3 className={styles.stepTitle}>{step.title}</h3>
                   <p className={styles.stepDesc}>{step.desc}</p>
 
-                  <span className={styles.stepCorner} aria-hidden="true" />
+                  <span className={styles.stepFootRule} aria-hidden="true" />
                 </div>
               </li>
             );

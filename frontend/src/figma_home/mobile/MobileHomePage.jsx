@@ -4547,19 +4547,20 @@ function MobileWeHavePerfectService() {
                 isolation: 'isolate',
               }}
             >
-              {/* Big outlined numeral */}
+              {/* Big outlined numeral — smaller and offset so it can't
+                  collide with title/icon. */}
               <span
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  top: 12,
-                  right: 16,
-                  fontSize: 70,
+                  top: 10,
+                  right: 14,
+                  fontSize: 52,
                   fontWeight: 700,
                   lineHeight: 0.85,
                   letterSpacing: '-0.04em',
                   color: 'transparent',
-                  WebkitTextStroke: '1.3px rgba(254,174,0,0.55)',
+                  WebkitTextStroke: '1.2px rgba(254,174,0,0.5)',
                   fontVariantNumeric: 'tabular-nums',
                   fontFamily: FONT,
                   pointerEvents: 'none',
@@ -4570,13 +4571,14 @@ function MobileWeHavePerfectService() {
                 {String(i + 1).padStart(2, '0')}
               </span>
 
-              {/* Head row: tag + icon */}
+              {/* Head row: tag with leading icon (icon INSIDE the pill,
+                  no separate icon box that could overlap the numeral). */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 10,
-                  marginBottom: 14,
+                  marginBottom: 16,
+                  paddingRight: 56,
                   position: 'relative',
                   zIndex: 1,
                 }}
@@ -4585,6 +4587,7 @@ function MobileWeHavePerfectService() {
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
+                    gap: 7,
                     fontSize: 10,
                     fontWeight: 600,
                     letterSpacing: '0.22em',
@@ -4592,30 +4595,31 @@ function MobileWeHavePerfectService() {
                     color: '#FEAE00',
                     background: 'rgba(254,174,0,0.10)',
                     border: '1px solid rgba(254,174,0,0.30)',
-                    padding: '5px 10px',
+                    padding: '5px 11px 5px 8px',
                     borderRadius: 999,
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  {step.tag}
-                </span>
-                <span
-                  style={{
-                    marginLeft: 'auto',
-                    marginRight: '28%',
-                    width: 38,
-                    height: 38,
-                    borderRadius: 10,
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.10)',
-                    color: '#FEAE00',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  {PERFECT_SERVICE_STEP_ICONS[i]}
+                  <span
+                    style={{
+                      width: 14,
+                      height: 14,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#FEAE00',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {/* Force the source SVG (declared 22×22) down to 14
+                        via inline width/height override so it fits the
+                        small pill cleanly. */}
+                    {React.cloneElement(PERFECT_SERVICE_STEP_ICONS[i], {
+                      width: 14,
+                      height: 14,
+                    })}
+                  </span>
+                  <span>{step.tag}</span>
                 </span>
               </div>
 
@@ -4624,7 +4628,8 @@ function MobileWeHavePerfectService() {
                 style={{
                   position: 'relative',
                   zIndex: 1,
-                  margin: '0 28% 10px 0',
+                  margin: '0 0 10px 0',
+                  paddingRight: 56,
                   fontFamily: FONT,
                   fontWeight: 700,
                   fontSize: 18,
@@ -4642,7 +4647,7 @@ function MobileWeHavePerfectService() {
                 style={{
                   position: 'relative',
                   zIndex: 1,
-                  margin: 0,
+                  margin: '0 0 16px 0',
                   fontSize: 13.5,
                   lineHeight: 1.55,
                   color: 'rgba(232,221,200,0.72)',
@@ -4651,20 +4656,19 @@ function MobileWeHavePerfectService() {
                 {step.subtitle}
               </p>
 
-              {/* Amber corner bracket */}
+              {/* Foot rule — clean amber accent, flush with text edge. */}
               <span
                 aria-hidden="true"
                 style={{
-                  position: 'absolute',
-                  left: 16,
-                  bottom: 14,
-                  width: 20,
-                  height: 20,
-                  borderLeft: '2px solid rgba(254,174,0,0.55)',
-                  borderBottom: '2px solid rgba(254,174,0,0.55)',
-                  borderBottomLeftRadius: 6,
-                  opacity: 0.7,
-                  pointerEvents: 'none',
+                  position: 'relative',
+                  zIndex: 1,
+                  display: 'block',
+                  height: 2,
+                  width: 32,
+                  background:
+                    'linear-gradient(90deg, #FEAE00 0%, rgba(254,174,0,0) 100%)',
+                  borderRadius: 2,
+                  opacity: 0.85,
                 }}
               />
             </div>
