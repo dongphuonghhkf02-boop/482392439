@@ -1,413 +1,471 @@
 /* ============================================================================
- * FrameComponent24 — direct port from DmAutoCARS 5.zip (Figma canonical CSS).
+ * FrameComponent24 — "Идеальный сервис" v2 (Editorial Dark Process).
  *
- * Only deviations from the zip:
- *   • `font-weight` adjusted to match the design tokens called out by the
- *     product owner:
- *        – `.weHavePerfect`        → 700 (H Bold 60px)
- *        – `.justAFewContainer`    → 500 (H Medium 24px)
- *        – `.chooseYourPerfect`    → 700 (H Bold 30px)
- *        – `.findAVehicle` etc.   → 700 (H Bold 16px)
- *   The original zip had `font-weight: 400` everywhere because it was
- *   exported by Figma's "Default" preset.
+ * Design intent:
+ *   • Visually DIFFERENT from the cream/beige rest of the site — premium
+ *     dark navy atmosphere with diagonal amber beam + subtle grain.
+ *   • Editorial split layout: sticky title block on the left, staggered
+ *     process cards on the right.
+ *   • All within brand palette (#162E51 navy, #FEAE00 amber, white).
+ *
+ * Animation: relies on the global `.reveal.reveal--slide-left` pipeline
+ * that is gated by the section's `is-visible` class (added by the
+ * component once it enters the viewport).
  * ========================================================================== */
 
-.weHavePerfectServiceWrapper {
+.wrap {
+  position: relative;
+  width: 100%;
   align-self: stretch;
-  display: flex;
-  align-items: flex-start;
-  padding: var(--padding-0) var(--padding-0) var(--padding-5);
-  box-sizing: border-box;
-  max-width: 100%;
   flex-shrink: 0;
-}
-.weHavePerfectService {
-  flex: 1;
-  background-color: var(--color-black);
+  background:
+    radial-gradient(120% 100% at 90% -10%, #11264A 0%, #091831 55%, #050E1E 100%);
+  color: #FFFFFF;
+  font-family: var(--font-mazzard, "Mazzard", "Mazzard H", system-ui, sans-serif);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 135.8px 191px 329.1px 117px;
+  isolation: isolate;
+  padding: 120px clamp(40px, 6vw, 96px) 140px;
   box-sizing: border-box;
-  gap: 230.6px;
-  max-width: 100%;
-  z-index: 2;
 }
-.serviceContent,
-.weHavePerfectServiceParent {
-  display: flex;
-  align-items: flex-start;
-  max-width: 100%;
-}
-.serviceContent {
-  width: 1530.4px;
-  justify-content: center;
-  text-align: center;
-  font-size: var(--fs-60);
-  color: var(--color-orange-100);
-  font-family: var(--font-mazzard);
-}
-.weHavePerfectServiceParent {
-  width: 820px;
-  flex-direction: column;
-  gap: 97.6px;
-}
-.weHavePerfect {
-  margin: 0;
-  align-self: stretch;
-  position: relative;
-  font-size: inherit;
-  line-height: 100%;
-  text-transform: uppercase;
-  font-weight: 700;
-  font-family: inherit;
-}
-.dreamCar,
-.frameParent {
-  align-self: stretch;
-  display: flex;
-  justify-content: center;
-  max-width: 100%;
-}
-.dreamCar {
-  align-items: center;
-  padding: var(--padding-0) var(--padding-27) var(--padding-0) var(--padding-20);
-  box-sizing: border-box;
-  text-align: left;
-  font-size: var(--fs-24);
-}
-/* Per Figma spec: outer block (incl. brackets) = 430 × 70 px,
- * inner "Just a few steps to your dream car" text = 274.7 px wide.
- *
- * Brackets MUST stretch vertically to match the actual rendered text
- * height. In EN the text wraps to 2 lines (~52 px tall), in BG it can
- * grow to 3-4 lines (~80-100 px). Using `align-items: stretch` on the
- * row makes the bracket wrappers grow with the text, and the SVG
- * children fill their wrappers via `height: 100%` + the wrapper itself
- * uses CSS borders (rendered via ::before) so the bracket "[" / "]"
- * is drawn at the correct dynamic height regardless of language.
- */
-.frameParent {
-  align-items: stretch;
-  width: 430px;
-  min-height: 70px;
-  column-gap: 32px;
-  row-gap: var(--gap-20);
-  flex-shrink: 0;
-}
-.vectorWrapper,
-.vectorContainer {
-  position: relative;
-  width: 13px;
-  min-height: 70px;
-  align-self: stretch;
-  flex-shrink: 0;
-}
-/* CSS-drawn bracket — auto-stretches to parent height.
-   Strokes match the original Figma Vector.svg (3px, #D8D0C6). */
-.vectorWrapper::before,
-.vectorContainer::before {
-  content: "";
+
+/* ── Atmosphere layer ───────────────────────────────────────────── */
+.atmosphere {
   position: absolute;
   inset: 0;
-  border: 3px solid #D8D0C6;
+  pointer-events: none;
+  z-index: 0;
 }
-.vectorWrapper::before  { border-right: 0; }
-.vectorContainer::before { border-left:  0; }
-/* Hide the legacy <img> brackets (kept in JSX for compatibility). */
-.vectorIcon,
-.vectorIcon2 {
-  display: none;
+
+.beam {
+  position: absolute;
+  top: -30%;
+  right: -25%;
+  width: 80%;
+  height: 160%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(254, 174, 0, 0.10) 48%,
+    rgba(254, 174, 0, 0.18) 50%,
+    rgba(254, 174, 0, 0.10) 52%,
+    transparent 58%
+  );
+  transform: rotate(8deg);
+  filter: blur(2px);
+  opacity: 0.9;
 }
-.justAFewContainer {
-  margin: 0;
-  width: 274.7px;
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+  opacity: 0.4;
+}
+
+.gridLines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%);
+  opacity: 0.6;
+}
+
+/* ── Inner grid ─────────────────────────────────────────────────── */
+.inner {
   position: relative;
-  font-size: inherit;
-  /* Per Figma: two lines with comfortable breathing space between them.
-     Previously a fixed 43.4 px height + line-height:99.9% squashed both
-     lines onto a single 24-px row. Match the Figma spacing instead. */
-  line-height: 1.5;
+  z-index: 1;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(40px, 6vw, 110px);
+  align-items: start;
+}
+
+/* ── LEFT column: editorial title ───────────────────────────────── */
+.left {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
+  color: #FEAE00;
+  margin-bottom: 28px;
+}
+
+.eyebrowDash {
+  width: 36px;
+  height: 2px;
+  background: #FEAE00;
+  display: inline-block;
+}
+
+.eyebrowRange {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.22em;
   font-weight: 500;
-  font-family: inherit;
+}
+
+.title {
+  margin: 0 0 28px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.titleLine {
+  display: block;
+}
+
+.titleAmber {
+  color: #FEAE00;
+}
+
+.titleSmall {
+  display: block;
+  margin-top: 18px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.intro {
+  margin: 0 0 36px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(232, 221, 200, 0.78);
+  max-width: 460px;
+  font-weight: 400;
+}
+
+.metaRow {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  max-width: 460px;
+}
+
+.metaItem {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--color-orange-100);
-  padding: 8px 0;
-  box-sizing: border-box;
+  gap: 6px;
 }
-.toYourDream {
-  color: var(--color-white);
+
+.metaVal {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: #FEAE00;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
-.locationService,
-.locationSet {
-  align-self: stretch;
-  display: flex;
-  align-items: flex-start;
-  max-width: 100%;
+
+.metaLabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
 }
-.locationSet {
-  flex-direction: column;
-  gap: 55.3px;
-  text-align: center;
-  font-size: var(--fs-30);
-  color: var(--color-white);
-  font-family: var(--font-mazzard);
+
+.metaDivider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
 }
-.locationService {
-  justify-content: center;
-  padding: var(--padding-0) var(--padding-29) var(--padding-0) var(--padding-20);
-  box-sizing: border-box;
-}
-.locationIcon {
-  width: 1289.5px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  align-content: flex-end;
-  gap: var(--gap-20);
-  max-width: 100%;
-}
-.locationSolo {
+
+/* ── RIGHT column: staggered process cards ──────────────────────── */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: var(--padding-0) var(--padding-0) var(--padding-1);
-}
-.weuilocationFilledParent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-9);
-}
-.weuilocationFilledIcon {
-  width: var(--width-44_2);
+  gap: 22px;
   position: relative;
-  max-height: 100%;
 }
-.frameChild {
-  width: 16.37px;
-  height: 16.37px;
+
+.step {
   position: relative;
-  border-radius: var(--br-50);
-  background-color: var(--color-orange-100);
-  flex-shrink: 0;
-}
-.iconPairs {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--gap-12);
-  z-index: 3;
-}
-.locationOverlap {
-  display: flex;
-  align-items: flex-start;
-  position: relative;
+  padding: 30px 34px 34px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1),
+              background-color .35s ease,
+              border-color .35s ease,
+              box-shadow .45s ease;
+  overflow: hidden;
   isolation: isolate;
 }
-.locationOverlapChild {
-  /* Per Figma spec: thickness 2 px, length ≈ 1237 px,
-     color #162E51 (brand orange — same as the pins). */
-  height: 2px;
-  width: 1237.1px;
+
+/* Diagonal staircase: each card nudged horizontally to break the grid. */
+.offset1 { margin-left: 0; }
+.offset2 { margin-left: 6%; }
+.offset3 { margin-left: 3%; }
+.offset4 { margin-left: 9%; }
+
+/* Faint amber gradient + corner hairline on hover. */
+.step::before {
+  content: '';
   position: absolute;
-  margin: 0 !important;
-  bottom: 7.2px;
-  left: -800.8px;
-  background-color: var(--color-orange-100);
-  z-index: 1;
-  flex-shrink: 0;
+  inset: 0;
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(254, 174, 0, 0.10) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity .35s ease;
+  z-index: 0;
+  pointer-events: none;
 }
-.weuilocationFilledGroup {
-  flex-direction: column;
-  gap: var(--gap-12);
-  z-index: 1;
-  flex-shrink: 0;
+
+.step:hover {
+  transform: translateY(-3px);
+  background: rgba(254, 174, 0, 0.045);
+  border-color: rgba(254, 174, 0, 0.45);
+  box-shadow: 0 18px 60px -28px rgba(254, 174, 0, 0.45),
+              0 1px 0 rgba(255, 255, 255, 0.08) inset;
 }
-.iconPairs2,
-.serviceClaims,
-.weuilocationFilledGroup {
+
+.step:hover::before {
+  opacity: 1;
+}
+
+.stepNumeral {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  font-size: clamp(72px, 7vw, 108px);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(254, 174, 0, 0.55);
+  text-stroke: 1.5px rgba(254, 174, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  font-family: var(--font-mazzard, inherit);
+  transition: -webkit-text-stroke-color .35s ease, color .35s ease, transform .45s ease;
+}
+
+.step:hover .stepNumeral {
+  -webkit-text-stroke-color: rgba(254, 174, 0, 0.85);
+  transform: translateY(-2px);
+}
+
+.stepHead {
   display: flex;
   align-items: center;
-}
-.iconPairs2 {
-  flex-direction: column;
-  gap: var(--gap-10);
-}
-.serviceClaims {
-  align-self: stretch;
-  height: var(--height-60);
-  gap: 51px;
-  max-width: 100%;
-}
-.chooseYourPerfect {
-  margin: 0;
-  width: var(--width-364_5);
+  gap: 14px;
   position: relative;
-  font-size: inherit;
-  line-height: 100%;
+  z-index: 1;
+  margin-bottom: 18px;
+}
+
+.stepTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  font-weight: 700;
-  font-family: inherit;
-  display: inline-block;
+  color: #FEAE00;
+  background: rgba(254, 174, 0, 0.10);
+  border: 1px solid rgba(254, 174, 0, 0.30);
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.stepIconBox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  color: #FEAE00;
+  margin-left: auto;
+  margin-right: 28%;
   flex-shrink: 0;
-  max-width: 100%;
 }
-.findAVehicleThatMatchesYoParent,
-.findVehicleProcess {
-  display: flex;
-  align-items: flex-start;
-  box-sizing: border-box;
-  max-width: 100%;
+
+.stepIcon {
+  width: 24px;
+  height: 24px;
+  color: inherit;
 }
-.findVehicleProcess {
-  align-self: stretch;
-  padding: var(--padding-0) var(--padding-45) var(--padding-0) var(--padding-47);
-  font-size: var(--fs-16);
-}
-.findAVehicleThatMatchesYoParent {
-  flex: 1;
-  justify-content: space-between;
-  padding: var(--padding-0) var(--padding-2) var(--padding-0) var(--padding-0);
-  gap: var(--gap-20);
-}
-.findAVehicle {
-  width: 261.9px;
+
+.stepTitle {
   position: relative;
-  line-height: 99.9%;
-  display: inline-block;
-  flex-shrink: 0;
+  z-index: 1;
+  margin: 0 32% 14px 0;
+  font-size: clamp(22px, 2vw, 28px);
   font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #FFFFFF;
 }
-.processStatement {
-  width: 283.1px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--padding-0) var(--padding-21) var(--padding-0) var(--padding-0);
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
-.aSimpleTransparent {
+
+.stepDesc {
   position: relative;
-  line-height: 99.9%;
-  font-weight: 700;
+  z-index: 1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(232, 221, 200, 0.72);
+  max-width: 92%;
 }
-.processStep {
-  width: 261.9px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--padding-1) var(--padding-0) var(--padding-0);
-  box-sizing: border-box;
-  flex-shrink: 0;
+
+/* Decorative L-bracket in the bottom-left corner of each card. */
+.stepCorner {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  width: 28px;
+  height: 28px;
+  border-left: 2px solid rgba(254, 174, 0, 0.5);
+  border-bottom: 2px solid rgba(254, 174, 0, 0.5);
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+  opacity: 0.7;
+  transition: opacity .35s ease, transform .45s ease;
 }
-.ourManagerWill {
-  width: 292.8px;
-  position: relative;
-  line-height: 99.9%;
-  display: inline-block;
-  flex-shrink: 0;
-  font-weight: 700;
+
+.step:hover .stepCorner {
+  opacity: 1;
+  transform: translate(-2px, 2px);
 }
-@media screen and (max-width: 1850px) {
-  .findAVehicleThatMatchesYoParent,
-  .serviceClaims {
-    flex-wrap: wrap;
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
   }
-}
-@media screen and (max-width: 1350px) {
-  .weHavePerfectService {
-    gap: 115px;
-    padding: 88px 95px 214px 58px;
-    box-sizing: border-box;
+  .left {
+    position: relative;
+    top: auto;
   }
-  .findVehicleProcess {
-    padding-left: var(--padding-23);
-    padding-right: var(--padding-22);
-    box-sizing: border-box;
+  .offset1, .offset2, .offset3, .offset4 {
+    margin-left: 0;
   }
-}
-@media screen and (max-width: 925px) {
-  .weHavePerfectService {
-    gap: 58px;
-    padding: 57px var(--padding-47) 139px var(--padding-29);
-    box-sizing: border-box;
+  .step {
+    padding: 28px 26px 30px;
   }
-  .weHavePerfectServiceParent {
-    gap: var(--gap-49);
+  .stepNumeral {
+    font-size: 80px;
+    top: 16px;
+    right: 22px;
   }
-  .weHavePerfect {
-    font-size: var(--fs-48);
-    line-height: var(--lh-48);
+  .stepIconBox {
+    margin-right: 22%;
   }
-  .frameParent {
-    flex-wrap: wrap;
-  }
-  .locationSet {
-    gap: var(--gap-28);
-  }
-  .serviceClaims {
-    gap: 25px;
-  }
-  .chooseYourPerfect {
-    font-size: var(--fs-24);
-    line-height: var(--lh-24);
-  }
-}
-@media screen and (max-width: 450px) {
-  .weHavePerfectServiceParent {
-    gap: var(--gap-24);
-  }
-  .weHavePerfect {
-    font-size: var(--fs-36);
-    line-height: var(--lh-36);
-  }
-  .justAFewContainer {
-    font-size: var(--fs-19);
-    line-height: var(--lh-19);
-  }
-  .locationIcon {
-    justify-content: center;
-  }
-  .chooseYourPerfect {
-    font-size: var(--fs-18);
-    line-height: var(--lh-18);
+  .stepTitle {
+    margin-right: 26%;
   }
 }
 
-/* ────────── Bulgarian (BG) adaptive overrides ──────────
-   BG titles can be slightly longer (e.g. "имаме перфектно обслужване"
-   vs "we have perfect service"). Tighten letter-spacing and shrink
-   slightly so they fit the same visual block as the English version.
-*/
-:global(html[lang="ru"]) .weHavePerfect {
+@media (max-width: 720px) {
+  .wrap {
+    padding: 80px 22px 90px;
+  }
+  .title {
+    font-size: 40px;
+  }
+  .intro {
+    font-size: 15px;
+  }
+  .metaRow {
+    gap: 14px;
+  }
+  .metaVal {
+    font-size: 24px;
+  }
+  .step {
+    padding: 26px 22px 28px;
+    border-radius: 18px;
+  }
+  .stepNumeral {
+    font-size: 64px;
+    top: 12px;
+    right: 18px;
+    -webkit-text-stroke-width: 1.2px;
+  }
+  .stepHead {
+    margin-bottom: 14px;
+  }
+  .stepIconBox {
+    width: 38px;
+    height: 38px;
+    margin-right: 20%;
+  }
+  .stepTitle {
+    font-size: 20px;
+    margin-right: 18%;
+  }
+  .stepDesc {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .stepCorner {
+    width: 22px;
+    height: 22px;
+    left: 18px;
+    bottom: 14px;
+  }
+}
+
+/* ── RU-specific: tighten letter-spacing because Cyrillic glyphs are
+   slightly wider than Latin ones in Mazzard. ─────────────────────── */
+:global(html[lang="ru"]) .title {
+  letter-spacing: -0.02em;
+}
+:global(html[lang="ru"]) .titleSmall {
+  letter-spacing: 0.14em;
+}
+:global(html[lang="ru"]) .stepTitle {
   letter-spacing: -0.005em;
 }
-:global(html[lang="ru"]) .justAFewContainer {
-  letter-spacing: -0.005em;
-  /* BG text is longer and wraps to 3-4 lines; give it more room so
-     it does not feel cramped inside the stretched brackets. */
-  width: 320px;
-  line-height: 1.35;
-  font-size: 22px;
-}
-/* Slightly tighter horizontal padding on the bracket-to-text gap so
-   the longer BG label hugs the brackets like the EN version does. */
-:global(html[lang="ru"]) .frameParent {
-  width: 480px;
-  column-gap: 24px;
-}
-:global(html[lang="ru"]) .chooseYourPerfect {
-  letter-spacing: -0.005em;
-}
-@media screen and (max-width: 1350px) {
-  :global(html[lang="ru"]) .weHavePerfect { font-size: 56px; }
+
+/* ── Reduced motion: keep transitions short and skip any beam motion ─ */
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .stepNumeral,
+  .stepCorner {
+    transition: none;
+  }
+  .step:hover {
+    transform: none;
+  }
 }

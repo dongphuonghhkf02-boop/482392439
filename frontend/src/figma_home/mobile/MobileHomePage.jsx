@@ -4188,23 +4188,63 @@ function MobileHowToBuyTurnkey() {
 /*       - 48 px gap between each step block                               */
 /* ─────────────────────────────────────────────────────────────────────── */
 
-const PERFECT_SERVICE_STEPS = [
-  {
-    title: 'Choose your perfect car',
-    subtitle: 'Find a vehicle that matches your style and budget',
-  },
-  {
-    title: 'Pay quickly and effortlessly',
-    subtitle: 'A simple, transparent process with no complications',
-  },
-  {
-    title: 'Track your car\nin real time',
-    subtitle: 'Stay updated on every step of the journey in your personal account',
-  },
-  {
-    title: 'Get the keys and enjoy your new car',
-    subtitle: 'Our manager will hand over the vehicle and take care of every detail',
-  },
+/* ─────────────────────────────────────────────────────────────────────
+ * MobileWeHavePerfectService — v2 (Editorial Dark Process)
+ *
+ * Mirrors the new desktop FrameComponent24 design on mobile:
+ *   • Deep navy gradient background with a diagonal amber beam.
+ *   • Editorial title block (eyebrow + headline + intro).
+ *   • Process metrics row (4 / 24-7 / 0).
+ *   • 4 vertical "process cards" with big outline numerals, inline
+ *     icons, amber tag chips and amber corner brackets.
+ *
+ * Copy was updated to the new product narrative — step 2 is now
+ * "advance on customs arrival" and step 3 is "24/7 support" (the
+ * legacy "real-time tracking" line does not match the actual offer).
+ * ───────────────────────────────────────────────────────────────────── */
+
+const PERFECT_SERVICE_STEP_ICONS = [
+  /* 01 — Choose */ (
+    <svg key="ps-icon-choose" viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"
+         stroke="currentColor" strokeWidth="1.6"
+         strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 19l3-8a3 3 0 0 1 2.8-2h10.4A3 3 0 0 1 24 11l3 8" />
+      <path d="M4 19h24v6a1 1 0 0 1-1 1h-2a2 2 0 0 1-2-2v-1H9v1a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z" />
+      <circle cx="9" cy="22.5" r="1.4" />
+      <circle cx="23" cy="22.5" r="1.4" />
+    </svg>
+  ),
+  /* 02 — Customs */ (
+    <svg key="ps-icon-customs" viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"
+         stroke="currentColor" strokeWidth="1.6"
+         strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 27V12l10-6 10 6v15" />
+      <path d="M3 27h26" />
+      <path d="M11 27V17h10v10" />
+      <path d="M16 6v6" />
+      <path d="M14 9h4" />
+    </svg>
+  ),
+  /* 03 — 24/7 support */ (
+    <svg key="ps-icon-support" viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"
+         stroke="currentColor" strokeWidth="1.6"
+         strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 20v-4a10 10 0 0 1 20 0v4" />
+      <rect x="4" y="20" width="6" height="8" rx="2" />
+      <rect x="22" y="20" width="6" height="8" rx="2" />
+      <path d="M22 26h-2a4 4 0 0 1-4-4" />
+    </svg>
+  ),
+  /* 04 — Keys */ (
+    <svg key="ps-icon-keys" viewBox="0 0 32 32" width="22" height="22" fill="none" aria-hidden="true"
+         stroke="currentColor" strokeWidth="1.6"
+         strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="11" cy="16" r="6" />
+      <path d="M17 16h11" />
+      <path d="M22 16v5" />
+      <path d="M26 16v3" />
+    </svg>
+  ),
 ];
 
 function MobileWeHavePerfectService() {
@@ -4212,182 +4252,424 @@ function MobileWeHavePerfectService() {
 
   const { lang } = useLang();
   const isRu = (lang || 'en').toLowerCase().startsWith('ru');
+
   const L = isRu
     ? {
-        title: 'У нас идеальный сервис',
-        sub1: 'Всего несколько шагов',
-        sub2: 'к машине твоей мечты',
+        eyebrow: 'Наш процесс',
+        range: '01 — 04',
+        title1: 'Идеальный',
+        title2: 'сервис',
+        title3: 'от выбора до ключей',
+        intro:
+          'Прозрачный маршрут к вашему автомобилю — без авансов вслепую. Каждый шаг виден изнутри, команда рядом 24/7.',
+        metaA: { val: '4', label: 'ШАГА' },
+        metaB: { val: '24 / 7', label: 'ПОДДЕРЖКА' },
+        metaC: { val: '0', label: 'РИСКИ' },
         steps: [
           {
-            title: 'Выберите идеальный автомобиль',
-            subtitle: 'Найдите автомобиль, который соответствует вашему стилю и бюджету',
+            tag: '01 — Выбор',
+            title: 'Выберите автомобиль',
+            subtitle:
+              'Подбираем варианты под ваш стиль, бюджет и задачи. Машина, которая подходит именно вам.',
           },
           {
-            title: 'Платите быстро и без усилий',
-            subtitle: 'Простой и прозрачный процесс без каких-либо сложностей.',
+            tag: '02 — Оплата',
+            title: 'Аванс при прибытии на таможню',
+            subtitle:
+              'Крупный платёж — только когда автомобиль уже на таможне. Деньги идут в дело, а не «в воздух».',
           },
           {
-            title: 'Отслеживайте транспортное средство\в режиме реального времени',
-            subtitle: 'Будьте в курсе каждого шага через личный кабинет',
+            tag: '03 — Связь',
+            title: 'Поддержка 24 / 7',
+            subtitle:
+              'Личный менеджер всегда на связи: сроки, документы, состояние авто — ответ за минуты.',
           },
           {
-            title: 'Получите ключи и наслаждайтесь\nновой машиной',
-            subtitle: 'Наш менеджер доставит автомобиль и позаботится о каждой детали.',
+            tag: '04 — Финал',
+            title: 'Получите ключи',
+            subtitle:
+              'Передаём автомобиль в руки и закрываем все детали. Остаётся только сесть за руль.',
           },
         ],
       }
     : {
-        title: 'We have perfect service',
-        sub1: 'Just a few steps',
-        sub2: 'to your dream car',
-        steps: PERFECT_SERVICE_STEPS,
+        eyebrow: 'Our process',
+        range: '01 — 04',
+        title1: 'Perfect',
+        title2: 'service',
+        title3: 'from pick to keys',
+        intro:
+          'A transparent route to your car — no blind deposits. You see every step from the inside, and our team stays with you 24/7.',
+        metaA: { val: '4', label: 'STEPS' },
+        metaB: { val: '24 / 7', label: 'SUPPORT' },
+        metaC: { val: '0', label: 'RISK' },
+        steps: [
+          {
+            tag: '01 — Pick',
+            title: 'Choose your car',
+            subtitle:
+              'We curate options that match your style, budget and goals. The car that genuinely fits you.',
+          },
+          {
+            tag: '02 — Payment',
+            title: 'Advance on customs arrival',
+            subtitle:
+              'You only place the large payment once the car physically reaches customs. Zero risk on your side.',
+          },
+          {
+            tag: '03 — Contact',
+            title: '24 / 7 support',
+            subtitle:
+              'Your personal manager is one tap away — timing, docs, condition — answered within minutes.',
+          },
+          {
+            tag: '04 — Final',
+            title: 'Get the keys',
+            subtitle:
+              'We hand the car over and close every detail. All you have to do is enjoy the drive.',
+          },
+        ],
       };
 
   const STEPS = L.steps;
+
   return (
     <section
       data-testid="mobile-perfect-service"
       style={{
         position: 'relative',
-        background: '#F5F0E8',
+        background:
+          'radial-gradient(120% 90% at 90% -10%, #11264A 0%, #091831 55%, #050E1E 100%)',
         width: '100%',
-        minHeight: 901,
-        paddingTop: 59,
-        paddingBottom: 48,
+        paddingTop: 72,
+        paddingBottom: 80,
+        paddingLeft: 22,
+        paddingRight: 22,
         boxSizing: 'border-box',
-        color: '#17202A',
+        color: '#FFFFFF',
         fontFamily: FONT,
+        overflow: 'hidden',
+        isolation: 'isolate',
       }}
     >
-      {/* ── Title block — 274 × 109, centred, 43 px side padding ── */}
+      {/* Diagonal amber beam + soft grid for "different from the rest" mood */}
       <div
-        data-testid="mobile-perfect-service-title-block"
+        aria-hidden="true"
         style={{
-          width: '100%',
-          padding: '0 43px',
-          boxSizing: 'border-box',
-          textAlign: 'center',
+          position: 'absolute',
+          top: '-30%',
+          right: '-30%',
+          width: '90%',
+          height: '160%',
+          background:
+            'linear-gradient(115deg, transparent 42%, rgba(254,174,0,0.10) 48%, rgba(254,174,0,0.18) 50%, rgba(254,174,0,0.10) 52%, transparent 58%)',
+          transform: 'rotate(8deg)',
+          filter: 'blur(2px)',
+          pointerEvents: 'none',
+          zIndex: 0,
         }}
-      >
+      />
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundSize: '60px 60px',
+          maskImage: 'radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at 30% 50%, #000 30%, transparent 75%)',
+          opacity: 0.5,
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        {/* ── Eyebrow row ── */}
+        <div
+          data-testid="mobile-perfect-service-eyebrow"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: '0.28em',
+            textTransform: 'uppercase',
+            color: '#FEAE00',
+            marginBottom: 20,
+          }}
+        >
+          <span
+            aria-hidden="true"
+            style={{ width: 28, height: 2, background: '#FEAE00' }}
+          />
+          <span>{L.eyebrow}</span>
+          <span
+            style={{
+              marginLeft: 'auto',
+              color: 'rgba(255,255,255,0.55)',
+              letterSpacing: '0.22em',
+              fontWeight: 500,
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {L.range}
+          </span>
+        </div>
+
+        {/* ── Title ── */}
         <AnimatedHeading
           as="h2"
-          text={L.title}
+          text={L.title1}
           style={{
             margin: 0,
             fontFamily: FONT,
             fontWeight: 700,
-            fontSize: 24,
-            lineHeight: '28px',
-            letterSpacing: 0,
+            fontSize: 38,
+            lineHeight: '0.95',
+            letterSpacing: '-0.02em',
             textTransform: 'uppercase',
-            color: '#162E51',
+            color: '#FFFFFF',
           }}
         />
         <div
           style={{
-            marginTop: 16,
+            margin: 0,
             fontFamily: FONT,
-            fontWeight: 500,
-            fontSize: 16,
-            lineHeight: '20px',
-            letterSpacing: 0,
+            fontWeight: 700,
+            fontSize: 38,
+            lineHeight: '0.95',
+            letterSpacing: '-0.02em',
             textTransform: 'uppercase',
-            color: '#17202A',
+            color: '#FEAE00',
           }}
         >
-          {L.sub1}
-          <br />
-          {L.sub2}
+          {L.title2}
         </div>
-      </div>
+        <div
+          style={{
+            marginTop: 14,
+            fontSize: 12,
+            fontWeight: 500,
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'rgba(255,255,255,0.55)',
+          }}
+        >
+          {L.title3}
+        </div>
 
-      {/* ── 4 step blocks — 328 × 114.47, 48 px gap between ── */}
-      <div
-        data-testid="mobile-perfect-service-steps"
-        style={{
-          marginTop: 59,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 48,
-          alignItems: 'center',
-        }}
-      >
-        {STEPS.map((step, i) => (
-          <div
-            key={i}
-            data-testid={`mobile-perfect-service-step-${i + 1}`}
-            style={{
-              width: 328,
-              maxWidth: 'calc(100% - 32px)',
-              boxSizing: 'border-box',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              textAlign: 'center',
-            }}
-          >
-            {/* Map-pin — exact Figma asset (Vector.svg) with native dimensions
-                18.27 × 23.31 px. The cut-out hole is already baked into the
-                SVG (fill-rule="evenodd"), so it stays the proper Figma size
-                without any additional overlay. */}
-            <img
-              src="/figma/pin-vector.svg"
-              alt=""
-              width={18.27}
-              height={23.31}
-              style={{
-                display: 'block',
-                width: 18.27,
-                height: 23.31,
-                marginBottom: 4,
-                flexShrink: 0,
-              }}
-              aria-hidden="true"
-            />
+        {/* ── Intro ── */}
+        <p
+          style={{
+            margin: '24px 0 28px 0',
+            fontSize: 14.5,
+            lineHeight: 1.6,
+            color: 'rgba(232,221,200,0.78)',
+            maxWidth: 460,
+          }}
+        >
+          {L.intro}
+        </p>
 
-            {/* Horizontal hairline — full width of the 328-px block */}
+        {/* ── Metrics ── */}
+        <div
+          style={{
+            display: 'flex',
+            gap: 14,
+            paddingTop: 18,
+            borderTop: '1px solid rgba(255,255,255,0.10)',
+            marginBottom: 36,
+          }}
+        >
+          {[L.metaA, L.metaB, L.metaC].map((m, idx) => (
             <div
-              aria-hidden="true"
+              key={idx}
               style={{
-                width: '100%',
-                height: 1,
-                background: '#162E51',
-              }}
-            />
-
-            {/* Title — Bold 16, white, uppercase. 16 px below the hairline. */}
-            <h3
-              style={{
-                margin: '16px 0 0 0',
-                fontFamily: FONT,
-                fontWeight: 700,
-                fontSize: 16,
-                lineHeight: '20px',
-                letterSpacing: 0,
-                textTransform: 'uppercase',
-                color: '#17202A',
-                whiteSpace: 'pre-line',
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 4,
+                borderLeft:
+                  idx === 0 ? 'none' : '1px solid rgba(255,255,255,0.10)',
+                paddingLeft: idx === 0 ? 0 : 12,
               }}
             >
-              {step.title}
-            </h3>
+              <span
+                style={{
+                  fontSize: 22,
+                  fontWeight: 700,
+                  lineHeight: 1,
+                  color: '#FEAE00',
+                  letterSpacing: '-0.01em',
+                  fontVariantNumeric: 'tabular-nums',
+                }}
+              >
+                {m.val}
+              </span>
+              <span
+                style={{
+                  fontSize: 9.5,
+                  fontWeight: 600,
+                  letterSpacing: '0.18em',
+                  textTransform: 'uppercase',
+                  color: 'rgba(255,255,255,0.55)',
+                }}
+              >
+                {m.label}
+              </span>
+            </div>
+          ))}
+        </div>
 
-            {/* Subtitle — Medium 14, amber. 16 px below the title. */}
-            <p
+        {/* ── Step cards ── */}
+        <div
+          data-testid="mobile-perfect-service-steps"
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 18,
+          }}
+        >
+          {STEPS.map((step, i) => (
+            <div
+              key={i}
+              data-testid={`mobile-perfect-service-step-${i + 1}`}
               style={{
-                margin: '16px 0 0 0',
-                fontFamily: FONT,
-                fontWeight: 500,
-                fontSize: 14,
-                lineHeight: '18px',
-                letterSpacing: 0,
-                color: '#162E51',
+                position: 'relative',
+                padding: '22px 22px 24px',
+                background: 'rgba(255,255,255,0.035)',
+                border: '1px solid rgba(255,255,255,0.09)',
+                borderRadius: 18,
+                overflow: 'hidden',
+                isolation: 'isolate',
               }}
             >
-              {step.subtitle}
-            </p>
-          </div>
-        ))}
+              {/* Big outlined numeral */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  top: 12,
+                  right: 16,
+                  fontSize: 70,
+                  fontWeight: 700,
+                  lineHeight: 0.85,
+                  letterSpacing: '-0.04em',
+                  color: 'transparent',
+                  WebkitTextStroke: '1.3px rgba(254,174,0,0.55)',
+                  fontVariantNumeric: 'tabular-nums',
+                  fontFamily: FONT,
+                  pointerEvents: 'none',
+                  userSelect: 'none',
+                  zIndex: 0,
+                }}
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+
+              {/* Head row: tag + icon */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  marginBottom: 14,
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+              >
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    fontSize: 10,
+                    fontWeight: 600,
+                    letterSpacing: '0.22em',
+                    textTransform: 'uppercase',
+                    color: '#FEAE00',
+                    background: 'rgba(254,174,0,0.10)',
+                    border: '1px solid rgba(254,174,0,0.30)',
+                    padding: '5px 10px',
+                    borderRadius: 999,
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  {step.tag}
+                </span>
+                <span
+                  style={{
+                    marginLeft: 'auto',
+                    marginRight: '28%',
+                    width: 38,
+                    height: 38,
+                    borderRadius: 10,
+                    background: 'rgba(255,255,255,0.05)',
+                    border: '1px solid rgba(255,255,255,0.10)',
+                    color: '#FEAE00',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  {PERFECT_SERVICE_STEP_ICONS[i]}
+                </span>
+              </div>
+
+              {/* Title */}
+              <h3
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  margin: '0 28% 10px 0',
+                  fontFamily: FONT,
+                  fontWeight: 700,
+                  fontSize: 18,
+                  lineHeight: '1.15',
+                  letterSpacing: '-0.005em',
+                  textTransform: 'uppercase',
+                  color: '#FFFFFF',
+                }}
+              >
+                {step.title}
+              </h3>
+
+              {/* Subtitle */}
+              <p
+                style={{
+                  position: 'relative',
+                  zIndex: 1,
+                  margin: 0,
+                  fontSize: 13.5,
+                  lineHeight: 1.55,
+                  color: 'rgba(232,221,200,0.72)',
+                }}
+              >
+                {step.subtitle}
+              </p>
+
+              {/* Amber corner bracket */}
+              <span
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  left: 16,
+                  bottom: 14,
+                  width: 20,
+                  height: 20,
+                  borderLeft: '2px solid rgba(254,174,0,0.55)',
+                  borderBottom: '2px solid rgba(254,174,0,0.55)',
+                  borderBottomLeftRadius: 6,
+                  opacity: 0.7,
+                  pointerEvents: 'none',
+                }}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

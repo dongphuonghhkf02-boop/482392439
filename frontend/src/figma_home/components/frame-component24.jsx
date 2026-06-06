@@ -1,41 +1,110 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./frame-component24.module.css";
-import AnimatedHeading from "../../components/AnimatedHeading";
 import { useLang } from "../../i18n";
 
 /**
- * FrameComponent24 — "WE HAVE PERFECT SERVICE" section.
+ * FrameComponent24 — "OUR PROCESS / Идеальный сервис" section (v2 redesign).
  *
- * Animation (per user spec):
- *  • The whole block is gated by ONE IntersectionObserver on the outer
- *    wrapper. As soon as the section enters the viewport, `.is-visible`
- *    is added on the wrapper — which lights up every descendant carrying
- *    the global `.reveal.reveal--slide-left` class (defined in
- *    `components/reveal.global.css`).
- *
- *  • Cadence:
- *       ─ 0 ms     : "we have perfect service" headline (AnimatedHeading
- *                    already handles its own character cascade)
- *       ─ 120 ms   : "Just a few steps to your dream car" subtitle
- *       ─ 280 ms   : column 1 (pin + title + description) slides in
- *       ─ 520 ms   : column 2
- *       ─ 760 ms   : column 3
- *       ─ 1000 ms  : column 4
- *
- *    Within each column the icon, title and description share the same
- *    base delay with a 60 ms intra-column micro-stagger so the column
- *    reads as a single "block" arriving from the left, exactly as the
- *    user requested ("блочно, как слева направо").
- *
- *  • Honours `prefers-reduced-motion`: the global `.reveal` keyframes
- *    no-op in that case, so users with the OS toggle get the static
- *    final state.
+ * Visual brief (per product owner):
+ *   • Section MUST visually break away from the rest of the (cream/beige) site
+ *     while staying within the brand palette (navy + amber).
+ *   • Premium / editorial dark mood. Diagonal staircase composition.
+ *   • 4 steps with big amber outline numerals, custom SVG icons and
+ *     glass-morphic dark navy cards.
+ *   • Copy was updated per the new product narrative:
+ *       2) Аванс при прибытии на таможню (а не "плати быстро")
+ *       3) Поддержка 24/7 (а не "tracking in real time" — этой фичи нет)
+ *   • Animation reuses the existing global `.reveal.reveal--slide-left`
+ *     pipeline gated by a single IntersectionObserver on the section root
+ *     (same DX contract as v1) so the cascade is honoured without a
+ *     custom-rolled timeline.
  */
+
+/* ── inline SVG icons — custom set, intentionally NOT pins or maps ── */
+const IconChoose = ({ className }) => (
+  <svg
+    className={className}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M5 19l3-8a3 3 0 0 1 2.8-2h10.4A3 3 0 0 1 24 11l3 8" />
+    <path d="M4 19h24v6a1 1 0 0 1-1 1h-2a2 2 0 0 1-2-2v-1H9v1a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z" />
+    <circle cx="9" cy="22.5" r="1.4" />
+    <circle cx="23" cy="22.5" r="1.4" />
+    <path d="M13 14h6" />
+  </svg>
+);
+
+const IconCustoms = ({ className }) => (
+  <svg
+    className={className}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M6 27V12l10-6 10 6v15" />
+    <path d="M3 27h26" />
+    <path d="M11 27V17h10v10" />
+    <path d="M16 6v6" />
+    <path d="M14 9h4" />
+    <circle cx="16" cy="21" r="1.2" />
+  </svg>
+);
+
+const IconSupport = ({ className }) => (
+  <svg
+    className={className}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M6 20v-4a10 10 0 0 1 20 0v4" />
+    <rect x="4" y="20" width="6" height="8" rx="2" />
+    <rect x="22" y="20" width="6" height="8" rx="2" />
+    <path d="M22 26h-2a4 4 0 0 1-4-4" />
+    <circle cx="16" cy="22.5" r="1.2" />
+  </svg>
+);
+
+const IconKeys = ({ className }) => (
+  <svg
+    className={className}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="11" cy="16" r="6" />
+    <path d="M17 16h11" />
+    <path d="M22 16v5" />
+    <path d="M26 16v3" />
+    <circle cx="11" cy="16" r="1.6" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const ICONS = [IconChoose, IconCustoms, IconSupport, IconKeys];
+
 const FrameComponent24 = ({ className = "" }) => {
   const { lang } = useLang();
   const isRu = lang === "ru";
 
-  // ── One observer for the whole section ─────────────────────────────
+  /* One observer for the whole section (kept from v1 contract). */
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -43,28 +112,26 @@ const FrameComponent24 = ({ className = "" }) => {
     const el = sectionRef.current;
     if (!el) return undefined;
 
-    // Respect reduced-motion preference: skip the cascade entirely so
-    // the section is fully visible from the first paint.
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
-      setInView(true);
-      return undefined;
+      const id = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(id);
     }
 
-    // If the section is already in the viewport at mount (e.g. user
-    // landed deep-linked at a hash anchor), fire on the next frame.
     const rect = el.getBoundingClientRect();
     const vh = window.innerHeight || 0;
     if (rect.top < vh && rect.bottom > 0) {
-      requestAnimationFrame(() => requestAnimationFrame(() => setInView(true)));
-      return undefined;
+      const id1 = requestAnimationFrame(() =>
+        requestAnimationFrame(() => setInView(true))
+      );
+      return () => cancelAnimationFrame(id1);
     }
 
     if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return undefined;
+      const id = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(id);
     }
 
     const io = new IntersectionObserver(
@@ -76,9 +143,6 @@ const FrameComponent24 = ({ className = "" }) => {
           }
         });
       },
-      // Fire as soon as ~10% of the section enters the viewport, with
-      // a small bottom bias so the cascade kicks in slightly before
-      // the section is dead-centre.
       { threshold: 0.1, rootMargin: "0px 0px -10% 0px" }
     );
     io.observe(el);
@@ -87,250 +151,192 @@ const FrameComponent24 = ({ className = "" }) => {
 
   const T = isRu
     ? {
-        weHavePerfect: "у нас идеальный сервис",
-        justAFew1: "Всего несколько шагов",
-        justAFew2: "к машине твоей мечты",
-        choose: "Выберите идеальный автомобиль",
-        pay: "Платите быстро и без усилий",
-        track1: "Отслеживайте свою машину",
-        track2: "в реальном времени",
-        keys: "Получите ключи и наслаждайтесь новым автомобилем.",
-        find: "Найдите автомобиль, который соответствует вашему стилю и бюджету",
-        simple: "Простой и прозрачный процесс без каких-либо сложностей.",
-        stayUpdated:
-          "Будьте в курсе каждого шага путешествия в личном кабинете",
-        manager:
-          "Наш менеджер передаст вам автомобиль и позаботится о каждой детали.",
+        eyebrow: "Наш процесс",
+        rangeLabel: "01 — 04",
+        title1: "Идеальный",
+        title2: "сервис",
+        title3: "от выбора до ключей",
+        intro:
+          "Прозрачный маршрут к вашему автомобилю — без авансов вслепую и без догадок. Каждый шаг вы видите изнутри, а команда сопровождает вас в реальном времени.",
+        metaA: "ШАГОВ",
+        metaAVal: "4",
+        metaB: "ПОДДЕРЖКА",
+        metaBVal: "24 / 7",
+        metaC: "РИСКИ",
+        metaCVal: "0",
+        steps: [
+          {
+            tag: "01 — Выбор",
+            title: "Выберите автомобиль",
+            desc: "Подбираем варианты под ваш стиль, бюджет и задачи. Никакого давления — только машина, которая подходит именно вам.",
+          },
+          {
+            tag: "02 — Оплата",
+            title: "Аванс при прибытии на таможню",
+            desc: "Крупный платёж вносите только когда автомобиль уже на таможне. Деньги идут в дело, а не «в воздух» — это исключает риск с вашей стороны.",
+          },
+          {
+            tag: "03 — Связь",
+            title: "Поддержка 24 / 7",
+            desc: "Личный менеджер на связи в любое время. Любой вопрос — про сроки, документы, состояние авто — закрываем в считанные минуты.",
+          },
+          {
+            tag: "04 — Финал",
+            title: "Получите ключи",
+            desc: "Передаём автомобиль в руки и закрываем все детали — от документов до первой заправки. Остаётся только сесть за руль.",
+          },
+        ],
       }
     : {
-        weHavePerfect: "we have perfect service",
-        justAFew1: "Just a few steps",
-        justAFew2: "to your dream car",
-        choose: "Choose your perfect car",
-        pay: "Pay quickly and effortlessly",
-        track1: "Track your car",
-        track2: "in real time",
-        keys: "Get the keys and enjoy your new car",
-        find: "Find a vehicle that matches your style and budget",
-        simple: "A simple, transparent process with no complications",
-        stayUpdated:
-          "Stay updated on every step of the journey in your personal account",
-        manager:
-          "Our manager will hand over the vehicle and take care of every detail",
+        eyebrow: "Our process",
+        rangeLabel: "01 — 04",
+        title1: "Perfect",
+        title2: "service",
+        title3: "from pick to keys",
+        intro:
+          "A transparent route to your car — no blind deposits, no guessing. You see every step from the inside while our team stays with you in real time.",
+        metaA: "STEPS",
+        metaAVal: "4",
+        metaB: "SUPPORT",
+        metaBVal: "24 / 7",
+        metaC: "RISK",
+        metaCVal: "0",
+        steps: [
+          {
+            tag: "01 — Pick",
+            title: "Choose your car",
+            desc: "We curate options that match your style, budget and goals. No pressure — only the car that genuinely fits you.",
+          },
+          {
+            tag: "02 — Payment",
+            title: "Advance on customs arrival",
+            desc: "You only place the large payment once the car physically reaches customs. No upfront blind deposits — zero risk on your side.",
+          },
+          {
+            tag: "03 — Contact",
+            title: "24 / 7 support",
+            desc: "Your personal manager is always one tap away. Any question — timing, docs, condition — answered within minutes, day or night.",
+          },
+          {
+            tag: "04 — Final",
+            title: "Get the keys",
+            desc: "We hand the car over and close every detail — paperwork to first refuel. All you have to do is enjoy the drive.",
+          },
+        ],
       };
 
-  // ── Per-column timing ──────────────────────────────────────────────
-  // Each column = {pin, title, description}. The three items share the
-  // same base delay with a small 60 ms micro-stagger so the column
-  // reads as a single sliding block. Columns themselves are 240 ms
-  // apart, yielding a clean left-to-right wave.
-  const COL_BASE = 280; // ms — when the first column starts
-  const COL_STEP = 240; // ms — gap between columns
-  const INTRA = 60; // ms — micro-stagger inside one column (pin → title → desc)
-  const colDelay = (i) => COL_BASE + i * COL_STEP;
+  const COL_BASE = 220;
+  const COL_STEP = 180;
+  const INTRA = 60;
+  const delay = (i, sub = 0) => COL_BASE + i * COL_STEP + sub * INTRA;
 
   const isVisibleClass = inView ? "is-visible" : "";
 
   return (
     <section
       ref={sectionRef}
-      className={[
-        styles.weHavePerfectServiceWrapper,
-        isVisibleClass,
-        className,
-      ].join(" ")}
+      className={[styles.wrap, isVisibleClass, className].join(" ")}
       data-testid="perfect-service-section"
     >
-      <div className={styles.weHavePerfectService}>
-        <section className={styles.serviceContent}>
-          <div className={styles.weHavePerfectServiceParent}>
-            {/* Headline already cascades character-by-character via
-                AnimatedHeading; we let it run on its own intersection. */}
-            <AnimatedHeading
-              as="h2"
-              className={styles.weHavePerfect}
-              text={T.weHavePerfect}
-            />
-            <div className={styles.dreamCar}>
-              <div
-                className={`${styles.frameParent} reveal reveal--slide-left`}
-                style={{ animationDelay: "120ms" }}
+      {/* Decorative atmosphere — diagonal beam + grain */}
+      <div className={styles.atmosphere} aria-hidden="true">
+        <div className={styles.beam} />
+        <div className={styles.grain} />
+        <div className={styles.gridLines} />
+      </div>
+
+      <div className={styles.inner}>
+        {/* ── LEFT: editorial title block ── */}
+        <header className={styles.left}>
+          <div
+            className={`${styles.eyebrow} reveal reveal--slide-left`}
+            style={{ animationDelay: "60ms" }}
+          >
+            <span className={styles.eyebrowDash} />
+            <span className={styles.eyebrowText}>{T.eyebrow}</span>
+            <span className={styles.eyebrowRange}>{T.rangeLabel}</span>
+          </div>
+
+          <h2
+            className={`${styles.title} reveal reveal--slide-left`}
+            style={{ animationDelay: "120ms" }}
+          >
+            <span className={styles.titleLine}>{T.title1}</span>
+            <span className={`${styles.titleLine} ${styles.titleAmber}`}>
+              {T.title2}
+            </span>
+            <span className={styles.titleSmall}>{T.title3}</span>
+          </h2>
+
+          <p
+            className={`${styles.intro} reveal reveal--slide-left`}
+            style={{ animationDelay: "200ms" }}
+          >
+            {T.intro}
+          </p>
+
+          <div
+            className={`${styles.metaRow} reveal reveal--slide-left`}
+            style={{ animationDelay: "280ms" }}
+          >
+            <div className={styles.metaItem}>
+              <span className={styles.metaVal}>{T.metaAVal}</span>
+              <span className={styles.metaLabel}>{T.metaA}</span>
+            </div>
+            <div className={styles.metaDivider} aria-hidden="true" />
+            <div className={styles.metaItem}>
+              <span className={styles.metaVal}>{T.metaBVal}</span>
+              <span className={styles.metaLabel}>{T.metaB}</span>
+            </div>
+            <div className={styles.metaDivider} aria-hidden="true" />
+            <div className={styles.metaItem}>
+              <span className={styles.metaVal}>{T.metaCVal}</span>
+              <span className={styles.metaLabel}>{T.metaC}</span>
+            </div>
+          </div>
+        </header>
+
+        {/* ── RIGHT: staggered process cards ── */}
+        <ol className={styles.steps}>
+          {T.steps.map((step, i) => {
+            const Icon = ICONS[i] || IconChoose;
+            return (
+              <li
+                key={i}
+                className={`${styles.step} ${styles[`offset${i + 1}`]} reveal reveal--slide-left`}
+                style={{ animationDelay: `${delay(i)}ms` }}
+                data-testid={`perfect-service-step-${i + 1}`}
               >
-                <div className={styles.vectorWrapper}>
-                  <img
-                    className={styles.vectorIcon}
-                    width={13}
-                    height={76}
-                    sizes="100vw"
-                    alt=""
-                    src="/figma/Vector.svg"
-                  />
-                </div>
-                <h2 className={styles.justAFewContainer}>
-                  <span>
-                    {T.justAFew1} <br />
+                <span className={styles.stepNumeral} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <div className={styles.stepHead}>
+                  <span className={styles.stepTag}>{step.tag}</span>
+                  <span className={styles.stepIconBox}>
+                    <Icon className={styles.stepIcon} />
                   </span>
-                  <span className={styles.toYourDream}>{T.justAFew2}</span>
-                </h2>
-                <div className={styles.vectorContainer}>
-                  <img
-                    className={styles.vectorIcon2}
-                    width={13}
-                    height={76}
-                    sizes="100vw"
-                    alt=""
-                    src="/figma/Vector.svg"
-                  />
                 </div>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* ── Pins + titles + descriptions ──────────────────────────────
-            Reveal cadence (all from LEFT → right):
-              column 1 starts at  280ms
-              column 2 starts at  520ms
-              column 3 starts at  760ms
-              column 4 starts at 1000ms
-            Each column's pin/title/description trail by 60 ms within
-            the column so the icon arrives first then the title then
-            the description — but still feels like a single sliding
-            block per user spec. */}
-        <section className={styles.locationSet}>
-          <div className={styles.locationService}>
-            <div className={styles.locationIcon}>
-              {/* Column 1 — pin */}
-              <div
-                className={`${styles.locationSolo} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(0)}ms` }}
-              >
-                <div className={styles.weuilocationFilledParent}>
-                  <img
-                    className={styles.weuilocationFilledIcon}
-                    width={44.2}
-                    height={44.2}
-                    sizes="100vw"
-                    alt=""
-                    src="/figma/weui-location-filled.svg"
-                  />
-                  <div className={styles.frameChild} />
-                </div>
-              </div>
+                <h3
+                  className={`${styles.stepTitle} reveal reveal--slide-left`}
+                  style={{ animationDelay: `${delay(i, 1)}ms` }}
+                >
+                  {step.title}
+                </h3>
 
-              {/* Column 2 — pin */}
-              <div
-                className={`${styles.iconPairs} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(1)}ms` }}
-              >
-                <img
-                  className={styles.weuilocationFilledIcon}
-                  width={44.2}
-                  height={44.2}
-                  sizes="100vw"
-                  alt=""
-                  src="/figma/weui-location-filled.svg"
-                />
-                <div className={styles.frameChild} />
-              </div>
+                <p
+                  className={`${styles.stepDesc} reveal reveal--slide-left`}
+                  style={{ animationDelay: `${delay(i, 2)}ms` }}
+                >
+                  {step.desc}
+                </p>
 
-              {/* Column 3 — pin + connecting line */}
-              <div
-                className={`${styles.locationOverlap} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(2)}ms` }}
-              >
-                <div className={styles.locationOverlapChild} />
-                <div className={styles.weuilocationFilledGroup}>
-                  <img
-                    className={styles.weuilocationFilledIcon}
-                    width={44.2}
-                    height={44.2}
-                    sizes="100vw"
-                    alt=""
-                    src="/figma/weui-location-filled.svg"
-                  />
-                  <div className={styles.frameChild} />
-                </div>
-              </div>
-
-              {/* Column 4 — pin */}
-              <div
-                className={`${styles.iconPairs2} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(3)}ms` }}
-              >
-                <img
-                  className={styles.weuilocationFilledIcon}
-                  width={44.2}
-                  height={44.2}
-                  sizes="100vw"
-                  alt=""
-                  src="/figma/weui-location-filled.svg"
-                />
-                <div className={styles.frameChild} />
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.serviceClaims}>
-            <h1
-              className={`${styles.chooseYourPerfect} reveal reveal--slide-left`}
-              style={{ animationDelay: `${colDelay(0) + INTRA}ms` }}
-            >
-              {" "}
-              {T.choose}
-            </h1>
-            <h1
-              className={`${styles.chooseYourPerfect} reveal reveal--slide-left`}
-              style={{ animationDelay: `${colDelay(1) + INTRA}ms` }}
-            >
-              {T.pay}
-            </h1>
-            <h1
-              className={`${styles.chooseYourPerfect} reveal reveal--slide-left`}
-              style={{ animationDelay: `${colDelay(2) + INTRA}ms` }}
-            >
-              {T.track1} <br />
-              {T.track2}
-            </h1>
-            <h1
-              className={`${styles.chooseYourPerfect} reveal reveal--slide-left`}
-              style={{ animationDelay: `${colDelay(3) + INTRA}ms` }}
-            >
-              {T.keys}
-            </h1>
-          </div>
-
-          <div className={styles.findVehicleProcess}>
-            <div className={styles.findAVehicleThatMatchesYoParent}>
-              <div
-                className={`${styles.findAVehicle} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(0) + INTRA * 2}ms` }}
-              >
-                {T.find}
-              </div>
-              <div
-                className={`${styles.processStatement} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(1) + INTRA * 2}ms` }}
-              >
-                <div className={styles.aSimpleTransparent}>{T.simple}</div>
-              </div>
-              <div
-                className={`${styles.processStep} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(2) + INTRA * 2}ms` }}
-              >
-                <div className={styles.aSimpleTransparent}>
-                  {T.stayUpdated}
-                </div>
-              </div>
-              <div
-                className={`${styles.ourManagerWill} reveal reveal--slide-left`}
-                style={{ animationDelay: `${colDelay(3) + INTRA * 2}ms` }}
-              >
-                {T.manager}
-              </div>
-            </div>
-          </div>
-        </section>
+                <span className={styles.stepCorner} aria-hidden="true" />
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
